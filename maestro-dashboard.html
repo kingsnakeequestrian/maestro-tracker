@@ -256,6 +256,15 @@ let W=[], M=[], GAPS=[];
 //   legacy   true for pre-2026 Sleip (app v3) — DIFFERENT asymmetry scaling;
 //            magnitudes not comparable to 2026, so excluded from the trend line
 //            (bands/flags/limbs still shown in the table). Sleip flags this itself.
+//   Sleip straight vs lunge: NOT in the PDF text — it's the icon right of the
+//     recording timestamp (⇅ straight, ↱ right circle, ↰ left circle; syringe =
+//     diagnostic analgesia). Render pages to images to read it. The straight pass
+//     is usually the short "Overview" page carrying Sleip's named limb flags.
+//     Main head/pelvis/band/flags fields = the STRAIGHT pass (trended).
+//   lunge    {R:{p,h,hS,qc},L:{...}} per-direction lunge: p = pelvis push-off
+//            (right hind), h = largest head asymmetry, hS = its side
+//   qc       Sleip quality warning text for the straight pass
+//   noTrend  true when the straight pass failed QC — kept out of the trend line
 // Any field not reported by that tool = null.
 const GAIT=[
   {d:'2024-03-25',tool:'sleip',ctx:'straight · diagnostic blocks',band:'Moderate',legacy:true,
@@ -264,7 +273,8 @@ const GAIT=[
     head:0.1,headSide:'R',pelvis:1.3,pelvSide:'R',withers:null,pushoff:null,impact:null,
     note:'Lameness workup WITH diagnostic analgesia: abaxial sesamoid, low 4-point, RH proximal suspensory ligament infiltration. RF moderate impact, RH very mild push-off. Pelvis push-off 1.3 R. Older Sleip scaling — magnitude not comparable to 2026.',
     pdf:'https://drive.google.com/file/d/1MuGQbXi6XccD014qiLuSTTqdI4ZZPnLW/view'},
-  {d:'2024-04-02',tool:'sleip',ctx:'straight + lunge',band:'Mild',legacy:true,
+  {d:'2024-04-02',tool:'sleip',ctx:'straight + lunge R/L',band:'Mild',legacy:true,
+    lunge:{R:{p:0.7,h:0.3,hS:'L'},L:{p:0.1,h:0.1,hS:'L'}},
     flags:[{sev:'Mild',limb:'L fore',phase:'push-off'},{sev:'Mild',limb:'R hind',phase:'push-off'}],
     backAng:null,strideLen:null,strideCount:null,poLimb:null,poVal:null,imLimb:null,imVal:null,
     head:0.7,headSide:'L',pelvis:0.7,pelvSide:'R',withers:null,pushoff:null,impact:null,
@@ -306,30 +316,62 @@ const GAIT=[
     head:0.5,headSide:'L',pelvis:1.0,pelvSide:'R',withers:null,pushoff:null,impact:null,
     note:'Straight trot. Head push-off 0.5 / impact 0.1; pelvis push-off 1.0 / impact 0.4. Stride freq 1.15/s (head 29 / pelvis 21 strides). RH push-off is the standout — lines up with the right-hind landing rise on RealHorse.',
     pdf:'https://drive.google.com/file/d/1XSEnMPZ1xQdYOcCEtQ8ugd2zLporryai/view'},
-  {d:'2026-08-30',tool:'sleip',ctx:'straight + lunge',band:'Moderate',
+  {d:'2026-08-30',tool:'sleip',ctx:'straight + lunge R/L',band:'Moderate',qc:'straight: 12/9 strides, wide CI',
     flags:[{sev:'Moderate',limb:'R hind',phase:'push-off'},{sev:'Mild',limb:'L fore',phase:'push-off'},{sev:'Very mild',limb:'R fore',phase:'impact'},{sev:'Very mild',limb:'L hind',phase:'impact'}],
     backAng:null,strideLen:null,strideCount:null,poLimb:null,poVal:null,imLimb:null,imVal:null,
     head:0.5,headSide:'L',pelvis:1.3,pelvSide:'R',withers:null,pushoff:null,impact:null,
-    note:'Straight + lunge. Head push-off 0.5 / impact 0.3; pelvis push-off 1.3 / impact 0.3. Stride freq 1.15–1.18/s. RH push-off escalated Mild→Moderate vs 7/24 (pelvis push-off 1.0→1.3). Right hind worsening — the persistent signal across both tools.',
+    lunge:{R:{p:1.3,h:0.6,hS:'L'},L:{p:0.5,h:0.8,hS:'L'}},
+    note:'Straight 11:51 (icon-verified): pelvis push-off 1.3 R, head 0.5 L; RH Moderate push-off. Right circle 11:43: pelvis 1.3 R, head 0.6 L. Left circle 11:41: pelvis 0.5 R, head 0.8 L.',
     pdf:'https://drive.google.com/file/d/1uaY640JwxXLfPkmIeyFK5gpB-kPvbOfg/view'},
-  {d:'2026-09-03',tool:'sleip',ctx:'lunge (3 passes)',band:'Mild–Mod',
-    flags:[{sev:'Mild',limb:'R hind',phase:'push-off'}],
+  {d:'2026-09-03',tool:'sleip',ctx:'lunge R + L (no straight pass)',band:null,
+    flags:[],
     backAng:null,strideLen:null,strideCount:null,poLimb:null,poVal:null,imLimb:null,imVal:null,
-    head:null,headSide:null,pelvis:1.2,pelvSide:'R',withers:null,pushoff:null,impact:null,
-    note:'Lunge — pelvis push-off peaks 1.2 R across passes (category: pelvis medium). Head elevated to 0.8 but circle-confounded on the lunge, so not reported as a forelimb readout. Side inferred from established R-hind pattern; this export carried no named limb flags. Stride freq 1.13–1.19. Lunge — excluded from the straight-line magnitude trend.',
+    head:null,headSide:null,pelvis:null,pelvSide:null,withers:null,pushoff:null,impact:null,
+    lunge:{R:{p:1.2,h:0.8,hS:'L'},L:{p:0.4,h:0.9,hS:'R',qc:'2nd L pass 09:10: P 0.3 · H 0.5 L'}},
+    note:'No straight pass (icon-verified). Right circle 09:12: pelvis push-off 1.2 R, head 0.8 L. Left circle 09:14: pelvis 0.4 R, head 0.9 R; second left pass 09:10: pelvis 0.3 R, head 0.5 L. Head variation high on all passes. Corrected Nov 27 — band/flags previously inferred, removed.',
     pdf:'https://drive.google.com/file/d/1Xw8UD9Dspoaq2gFR9dNzSyXlbD8sZbUx/view'},
-  {d:'2026-09-16',tool:'sleip',ctx:'lunge (3 passes)',band:'Moderate',
-    flags:[{sev:'Moderate',limb:'R hind',phase:'push-off'}],
+  {d:'2026-09-16',tool:'sleip',ctx:'lunge R + L (no straight pass)',band:null,
+    flags:[],
     backAng:null,strideLen:null,strideCount:null,poLimb:null,poVal:null,imLimb:null,imVal:null,
-    head:null,headSide:null,pelvis:1.1,pelvSide:'R',withers:null,pushoff:null,impact:null,
-    note:'Lunge — pelvis push-off peaks 1.1 R; one pass flagged head high / pelvis high. Head nod on the circle is confounded, not reported as a forelimb readout. Side inferred from established R-hind pattern; export carried no named limb flags. Stride freq 1.21–1.24. Lunge — excluded from the straight-line magnitude trend.',
+    head:null,headSide:null,pelvis:null,pelvSide:null,withers:null,pushoff:null,impact:null,
+    lunge:{R:{p:1.1,h:0.7,hS:'L',qc:'2nd R pass 07:43: P 0.9 · H 1.3 L, high variation'},L:{p:1.0,h:0.5,hS:'R'}},
+    note:'No straight pass (icon-verified). Right circle 07:50: pelvis push-off 1.1 R, head 0.7 L; second right pass 07:43: pelvis 0.9 R, head 1.3 L (head & pelvis high variation). Left circle 07:41: pelvis 1.0 R, head 0.5 R. Corrected Nov 27 — band/flags previously inferred, removed.',
     pdf:'https://drive.google.com/file/d/1Hc54Azt4KgXGdTct2GJ5tbwK2zeCsep3/view'},
-  {d:'2026-09-26',tool:'sleip',ctx:'straight',band:'Mild',
+  {d:'2026-09-26',tool:'sleip',ctx:'straight + lunge R/L',band:'Mild',qc:'head not fully visible (straight)',
     flags:[{sev:'Mild',limb:'R hind',phase:'push-off'},{sev:'Very mild',limb:'R hind',phase:'impact'},{sev:'Mild',limb:'R fore',phase:'impact'},{sev:'Very mild',limb:'L fore',phase:'push-off'}],
     backAng:null,strideLen:null,strideCount:null,poLimb:null,poVal:null,imLimb:null,imVal:null,
-    head:0.6,headSide:'L',pelvis:1.0,pelvSide:'R',withers:null,pushoff:null,impact:null,
-    note:'Clean straight-line pass (17:28, 63 strides, no warnings). Pelvis push-off 1.0 R — back to the 7/24 straight-line level, below the 8/30 peak of 1.3. Head 0.6 L push-off (stable, low). Overview pass flagged RH mild push-off + very mild impact, RF mild impact, LF very mild push-off — some front-end now showing, but that pass carried a "head not fully visible" warning so read the fore flags with caution. Lunge pass (17:25) flagged inconsistent circle. Stride freq 1.19–1.24.',
-    pdf:null}
+    head:0.5,headSide:'L',pelvis:0.8,pelvSide:'R',withers:null,pushoff:null,impact:null,
+    lunge:{R:{p:1.0,h:0.6,hS:'L'},L:{p:0.7,h:0.9,hS:'R',qc:'inconsistent circle'}},
+    note:'Straight 17:30 (19/21 strides): pelvis push-off 0.8 R, head 0.5 L. Right circle 17:28: pelvis 1.0 R. Left circle 17:25: pelvis 0.7 R (inconsistent circle). CORRECTED Nov 27 — was previously logged from the right-circle pass as if straight.',
+    pdf:'https://drive.google.com/file/d/1f6LMWUuzJJK01p13gvDldkNnfgJcXfWX/view'},
+  {d:'2026-10-18',tool:'sleip',ctx:'straight + lunge R/L',band:'Mild',qc:'straight: 16/9 strides, wide CI',
+    flags:[{sev:'Mild',limb:'R hind',phase:'push-off'},{sev:'Very mild',limb:'R fore',phase:'impact'}],
+    backAng:null,strideLen:null,strideCount:null,poLimb:null,poVal:null,imLimb:null,imVal:null,
+    head:0.2,headSide:'L',pelvis:0.7,pelvSide:'R',withers:null,pushoff:null,impact:null,
+    lunge:{R:{p:0.6,h:0.6,hS:'L'},L:{p:0.5,h:0.5,hS:'L'}},
+    note:'Straight 08:35: pelvis push-off 0.7 R (±0.4), head 0.2 L. Right circle 08:24: pelvis 0.6 R, head 0.6 L. Left circle 08:31: pelvis 0.5 R, head 0.5 L. Quietest day of the autumn.',
+    pdf:'https://drive.google.com/file/d/1aVj4Arjc6c6QfPPahfc53W8nCtYZvWpz/view'},
+  {d:'2026-10-24',tool:'sleip',ctx:'straight (unreliable) + lunge R/L',band:null,noTrend:true,qc:'straight: camera distance · not enough passes · not enough pelvis strides',
+    flags:[],
+    backAng:null,strideLen:null,strideCount:null,poLimb:null,poVal:null,imLimb:null,imVal:null,
+    head:0.4,headSide:'L',pelvis:null,pelvSide:null,withers:null,pushoff:null,impact:null,
+    lunge:{R:{p:0.9,h:1.0,hS:'L'},L:{p:0.7,h:0.5,hS:'R'}},
+    note:'Straight 08:44 failed QC (12/7 strides, camera distance) — no pelvis value, excluded from trend. Right circle 08:41: pelvis 0.9 R, head 1.0 L (head high variation). Left circle 08:39: pelvis 0.7 R, head 0.5 R.',
+    pdf:'https://drive.google.com/file/d/1aVj4Arjc6c6QfPPahfc53W8nCtYZvWpz/view'},
+  {d:'2026-10-29',tool:'sleip',ctx:'lunge R + L (no straight pass)',band:null,
+    flags:[],
+    backAng:null,strideLen:null,strideCount:null,poLimb:null,poVal:null,imLimb:null,imVal:null,
+    head:null,headSide:null,pelvis:null,pelvSide:null,withers:null,pushoff:null,impact:null,
+    lunge:{R:{p:1.7,h:1.1,hS:'L'},L:{p:1.2,h:0.7,hS:'R'}},
+    note:'No straight pass. Right circle 08:13: pelvis push-off 1.7 R — highest in the record — head 1.1 L (push-off and impact). Left circle 08:12: pelvis 1.2 R, head 0.7 R. Both passes clean, no warnings.',
+    pdf:'https://drive.google.com/file/d/1aVj4Arjc6c6QfPPahfc53W8nCtYZvWpz/view'},
+  {d:'2026-11-25',tool:'sleip',ctx:'straight + lunge R/L',band:'Moderate',qc:'head not fully visible (straight)',
+    flags:[{sev:'Moderate',limb:'R hind',phase:'push-off'},{sev:'Mild',limb:'L fore',phase:'push-off'},{sev:'Very mild',limb:'L fore',phase:'impact'}],
+    backAng:null,strideLen:null,strideCount:null,poLimb:null,poVal:null,imLimb:null,imVal:null,
+    head:0.6,headSide:'L',pelvis:1.2,pelvSide:'R',withers:null,pushoff:null,impact:null,
+    lunge:{R:{p:1.3,h:1.3,hS:'L'},L:{p:0.9,h:0.4,hS:'L'}},
+    note:'Straight 11:28: pelvis push-off 1.2 R, RH flagged MODERATE push-off; LF mild push-off + very mild impact. Right circle 11:26: pelvis 1.3 R, head 1.3 L. Left circle 11:23: pelvis 0.9 R, head 0.4 L.',
+    pdf:'https://drive.google.com/file/d/1NaNYMnbmQSh9kt7C5twsT-x-zAGAOlMx/view'}
 ];
 
 // ── SCRIPT URL ────────────────────────────────────────────────────────
@@ -1506,10 +1548,24 @@ function flagText(flags){
   flags.forEach(f=>{ if(!by[f.limb]) by[f.limb]={sev:f.sev,ph:[]}; by[f.limb].ph.push(f.phase); });
   return Object.keys(by).map(limb=>{
     const o=by[limb];
-    const ph=[...new Set(o.ph)].map(p=>p==='impact'?'landing':p).join(' + ');
-    const sev=(o.sev||'').toLowerCase();
-    return limb+(sev?' '+sev:'')+' ('+ph+')';
+    const fl=flags.filter(f=>f.limb===limb);
+    const sevs=[...new Set(fl.map(f=>(f.sev||'').toLowerCase()))];
+    const lab=p=>p==='impact'?'landing':p;
+    // same severity on every phase → "R hind mild (push-off + landing)";
+    // different → "R hind (mild push-off + very mild landing)"
+    if(sevs.length<=1){
+      const ph=[...new Set(o.ph)].map(lab).join(' + ');
+      return limb+(sevs[0]?' '+sevs[0]:'')+' ('+ph+')';
+    }
+    return limb+' ('+fl.map(f=>(f.sev||'').toLowerCase()+' '+lab(f.phase)).join(' + ')+')';
   }).join(' · ');
+}
+// Lunge-by-direction cell: "↱ R  P 1.7 · H 1.1 L" / "↰ L  P 1.2 · H 0.7 R"
+function lungeText(lu,sep){
+  if(!lu) return '';
+  const one=(k,ic)=>{const x=lu[k]; if(!x) return '';
+    return `${ic} ${k}: P ${x.p!=null?x.p:'—'}${x.h!=null?' · H '+x.h+(x.hS?' '+x.hS:''):''}${x.qc?' <span style="font-size:10px;color:var(--muted)">('+x.qc+')</span>':''}`;};
+  return [one('R','↱'),one('L','↰')].filter(Boolean).join(sep||'<br>');
 }
 function buildGait(){
   const el=document.getElementById('gaitContent');
@@ -1540,21 +1596,25 @@ function buildGait(){
     if(r.withers!=null) tiles+=`<div class="sc"><div class="sv">${r.withers}</div><div class="sl">Withers/vert</div></div>`;
     tiles+='</div>';
     const ft=flagText(r.flags);
-    if(ft) tiles+=`<div style="font-size:12px;color:var(--muted);margin:0 0 14px"><span style="color:${bandColor(r.band)};font-weight:500">${r.band||'Asym'}</span> — ${ft}</div>`;
+    if(ft) tiles+=`<div style="font-size:12px;color:var(--muted);margin:0 0 ${r.lunge?'4':'14'}px"><span style="color:${bandColor(r.band)};font-weight:500">${r.band||'Asym'}</span> — straight: ${ft}${r.qc?' <span style="font-size:10px">('+r.qc+')</span>':''}</div>`;
+    if(r.lunge) tiles+=`<div style="font-size:12px;color:var(--muted);margin:0 0 14px">Lunge — ${lungeText(r.lunge,' &nbsp;|&nbsp; ')}</div>`;
   });
   // Detail table
   let tbl='<table class="cmp-table" style="margin-top:6px"><thead><tr>'+
-    '<th>Date</th><th>Tool</th><th>Asymmetry (limb · phase)</th><th>Back°</th><th>Stride</th><th>Push-off</th><th>Landing</th><th>Source</th></tr></thead><tbody>';
+    '<th>Date</th><th>Tool</th><th>Straight / overall (limb · phase)</th><th>Lunge (↱ R / ↰ L)</th><th>Back°</th><th>Stride</th><th>Push-off</th><th>Landing</th><th>Source</th></tr></thead><tbody>';
   rows.slice().reverse().forEach(r=>{
     const ft=flagText(r.flags);
     const lg=r.legacy?' <span style="font-size:10px;color:var(--muted)">(2024 scale)</span>':'';
-    const asymCell=r.band?`<span style="color:${bandColor(r.band)};font-weight:500">${r.band}</span>${ft?' · '+ft:''}${lg}`:'—';
+    const qc=r.qc?` <span style="font-size:10px;color:var(--muted)">(${r.qc})</span>`:'';
+    const asymCell=(r.band?`<span style="color:${bandColor(r.band)};font-weight:500">${r.band}</span>${ft?' · '+ft:''}`:`<span style="color:var(--muted)">${/no straight/i.test(r.ctx||'')?'no straight pass':'—'}</span>`)+lg+qc;
+    const luCell=r.lunge?lungeText(r.lunge):(r.tool==='sleip'&&/lunge/i.test(r.ctx||'')?'<span style="color:var(--muted)">direction not logged</span>':'—');
     const po=r.poLimb?`${r.poVal} ${r.poLimb}`:(r.pushoff!=null?r.pushoff:'—');
     const im=r.imLimb?`${r.imVal} ${r.imLimb}`:(r.impact!=null?r.impact:'—');
     const src=r.pdf?`<a href="${r.pdf}" target="_blank" rel="noopener" style="color:#0A6E96;text-decoration:none">PDF ↗</a>`:'—';
     tbl+=`<tr><td>${gDate(r.d)}</td>`+
       `<td><span class="gtag ${r.tool==='sleip'?'sl':'rh'}">${toolName(r.tool)}</span></td>`+
       `<td style="text-align:left">${asymCell}</td>`+
+      `<td style="text-align:left;font-size:12px;white-space:nowrap">${luCell}</td>`+
       `<td>${fmt(r.backAng)}</td><td>${fmt(r.strideLen)}</td>`+
       `<td>${po}</td><td>${im}</td><td>${src}</td></tr>`;
   });
@@ -1564,14 +1624,15 @@ function buildGait(){
   const backRows=rows.filter(r=>r.backAng!=null);
   const strideRows=rows.filter(r=>r.strideLen!=null);
   const lungeOnly=r=>/lunge/i.test(r.ctx||'')&&!/straight/i.test(r.ctx||'');
-  const sleipRows=rows.filter(r=>!r.legacy&&!lungeOnly(r)&&['head','pelvis','withers'].some(k=>r[k]!=null));
+  const sleipRows=rows.filter(r=>!r.legacy&&!r.noTrend&&!lungeOnly(r)&&['head','pelvis','withers'].some(k=>r[k]!=null));
+  const lungeRows=rows.filter(r=>!r.legacy&&r.lunge);
   const hasLegacySleip=rows.some(r=>r.legacy&&r.tool==='sleip');
-  const hasLungeSleip=rows.some(r=>r.tool==='sleip'&&!r.legacy&&lungeOnly(r));
   const lineOpts=extra=>({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:Object.assign({},extra)});
   el.innerHTML=tiles+
     (backRows.length?'<div class="card-sub" style="margin-top:8px">Back movement angle over time (°)</div><div class="cw h200"><canvas id="cGaitBack"></canvas></div>':'')+
     (strideRows.length?'<div class="card-sub" style="margin-top:14px">Stride length over time (cm)</div><div class="cw h200"><canvas id="cGaitStride"></canvas></div>':'')+
-    (sleipRows.length?`<div class="card-sub" style="margin-top:14px">Head / pelvis asymmetry (Sleip, straight-line) — lower is better.${hasLegacySleip?' 2024 recordings use Sleip’s older scaling.':''}${hasLungeSleip?' Lunge sessions (circle confounds head/pelvis) are':' Other contexts are'} shown in the table only.</div><div class="cw h200"><canvas id="cGaitSleip"></canvas></div>`:'')+
+    (sleipRows.length?`<div class="card-sub" style="margin-top:14px">Sleip straight-line passes — head &amp; pelvis push-off asymmetry, lower is better.${hasLegacySleip?' 2024 uses Sleip’s older scaling and isn’t plotted.':''} Lunge passes and failed-QC straights are in the table and the chart below.</div><div class="cw h200"><canvas id="cGaitSleip"></canvas></div>`:'')+
+    (lungeRows.length?`<div class="card-sub" style="margin-top:14px">Sleip lunge by direction — solid = right circle ↱, dashed = left circle ↰. Pelvis = right-hind push-off; head = largest head asymmetry.</div><div class="cw h240"><canvas id="cGaitLunge"></canvas></div>`:'')+
     tbl;
   if(backRows.length){
     CH.gaitBack=new Chart(document.getElementById('cGaitBack'),{type:'line',
@@ -1588,6 +1649,17 @@ function buildGait(){
       .filter(([k])=>sleipRows.some(r=>r[k]!=null)).map(([k,lab,c])=>({label:lab,data:sleipRows.map(r=>r[k]==null?null:r[k]),borderColor:c,backgroundColor:c,tension:.25,spanGaps:true,pointRadius:3}));
     CH.gaitSleip=new Chart(document.getElementById('cGaitSleip'),{type:'line',
       data:{labels:sleipRows.map(r=>gDate(r.d)),datasets:ss},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:12,font:{size:11}}}},scales:{y:{beginAtZero:true}}}});
+  }
+  if(lungeRows.length){
+    const ld=(lab,dir,key,c,dash)=>({label:lab,data:lungeRows.map(r=>r.lunge[dir]&&r.lunge[dir][key]!=null?r.lunge[dir][key]:null),
+      borderColor:c,backgroundColor:c,borderDash:dash?[6,4]:[],tension:.25,spanGaps:true,pointRadius:3});
+    CH.gaitLunge=new Chart(document.getElementById('cGaitLunge'),{type:'line',
+      data:{labels:lungeRows.map(r=>gDate(r.d)),datasets:[
+        ld('Pelvis ↱ R circle','R','p','#005F9D',false),
+        ld('Pelvis ↰ L circle','L','p','#005F9D',true),
+        ld('Head ↱ R circle','R','h','#C0492B',false),
+        ld('Head ↰ L circle','L','h','#C0492B',true)]},
       options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:12,font:{size:11}}}},scales:{y:{beginAtZero:true}}}});
   }
 }
