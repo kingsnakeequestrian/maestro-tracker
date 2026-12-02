@@ -107,6 +107,17 @@ h1{font-size:26px;font-weight:500;letter-spacing:-0.4px;margin-bottom:4px}
 .hsw a.on.w{color:#0A527F}
 @media(max-width:480px){.mnav{flex-wrap:wrap}.hsw{margin:0 0 6px 0}.mnav-links{width:100%}}
 </style>
+<style id="gait-pending-style">
+.gp-wrap{margin:4px 0 16px;padding:12px 14px;border:1px solid #E3A93C;background:#FDF6E8;border-radius:10px}
+.gp-title{font-size:12px;font-weight:600;color:#8A5A0B;margin-bottom:8px}
+.gp-item{padding:9px 0;border-top:1px solid #F1DDB4;font-size:12.5px;line-height:1.5}
+.gp-item:first-of-type{border-top:none}
+.gp-head{font-weight:600;color:#1C1A16}
+.gp-note{color:#5C5850}
+.gp-btns{display:flex;gap:8px;margin-top:6px;align-items:center}
+.gp-btns button{font-family:inherit;font-size:12px;font-weight:600;border-radius:7px;padding:6px 14px;cursor:pointer;border:1px solid #00A56A;background:#00A56A;color:#fff}
+.gp-btns button.rej{background:#fff;color:#9A2A12;border-color:#D9A595}
+</style>
 </head>
 <body>
 <nav class="mnav">
@@ -346,7 +357,17 @@ function gDate(iso){const p=iso.split('-');return (+p[1])+'/'+(+p[2])+'/'+String
 function sleipBand(v){return v>=1.5?'Mod–Severe':v>=1.2?'Moderate':v>=0.95?'Mild–Mod':v>=0.5?'Mild':'Normal';}
 // Worst-limb summary, Maestro-style: each lunge session reduced to limb · phase.
 // Head asymmetry on both circles reads R-sided = right fore. Worst of the two circles per phase.
+// Since Oct 2026 most sessions also have a STRAIGHT pass (Sleip's ⇅ icon). When it
+// exists it is the headline — Sleip's own named limb flags, same as Maestro's card —
+// and the circles stay as the like-for-like right-circle trend.
+const SEV_RANK={'Very mild':1,'Mild':2,'Mild–Mod':3,'Moderate':4,'Mod–Severe':5,'Severe':6};
 function sleipSummary(r){
+  if(r.straight){
+    const st=r.straight, vals={'R fore|push-off':st.po,'R fore|impact':st.im,'R hind|push-off':Math.abs(st.ppo),'R hind|impact':Math.abs(st.pim)};
+    const flags=(st.flags||[]).map(f=>Object.assign({},f,vals[f.limb+'|'+f.phase]!=null?{val:Number(vals[f.limb+'|'+f.phase]).toFixed(1)}:{}));
+    const worst=flags.reduce((w,f)=>(SEV_RANK[f.sev]||0)>(SEV_RANK[w]||0)?f.sev:w,'Normal');
+    return {po:st.po,im:st.im,pelvis:Math.max(Math.abs(st.ppo),Math.abs(st.pim)),hz:st.hz,band:worst,flags,mode:'straight',qc:st.qc,rc:r.rr};
+  }
   const po=Math.max(r.rr.po,r.rl.po), im=Math.max(r.rr.im,r.rl.im);
   const hpo=Math.max(Math.abs(r.rr.ppo),Math.abs(r.rl.ppo)), him=Math.max(Math.abs(r.rr.pim),Math.abs(r.rl.pim));
   const flags=[];
@@ -354,7 +375,7 @@ function sleipSummary(r){
   if(sleipBand(im)!=='Normal')flags.push({sev:sleipBand(im),limb:'R fore',phase:'impact',val:im.toFixed(1)});
   if(sleipBand(hpo)!=='Normal')flags.push({sev:sleipBand(hpo),limb:'Hind',phase:'push-off',val:hpo.toFixed(1)});
   if(sleipBand(him)!=='Normal')flags.push({sev:sleipBand(him),limb:'Hind',phase:'impact',val:him.toFixed(1)});
-  return {po,im,pelvis:Math.max(hpo,him),hz:r.rr.hz,band:sleipBand(Math.max(po,im)),flags};
+  return {po,im,pelvis:Math.max(hpo,him),hz:r.rr.hz,band:sleipBand(Math.max(po,im)),flags,mode:'circles',rc:r.rr};
 }
 function bandColor(b){b=(b||'').toLowerCase();
   if(b.indexOf('marked')>-1||b.indexOf('severe')>-1) return '#C0492B';
@@ -386,18 +407,20 @@ function buildGait(){
   if(last){
     const S=sleipSummary(last), t=treatedOn(last);
     const clean=sl.filter(r=>treatedOn(r).v===false), treated=sl.filter(r=>treatedOn(r).v===true);
-    const avg=(a,f)=>a.length?(a.reduce((x,r)=>x+f(sleipSummary(r)),0)/a.length).toFixed(2):'—';
-    html+=`<div style="margin:8px 0 6px"><span class="gtag sl">Sleip</span> <span style="font-size:11px;color:var(--muted)">latest · ${gDate(last.d)} · lunge</span> ${trTag(t)} · <a href="${last.pdf}" target="_blank" rel="noopener" style="font-size:11px;color:#0A6E96;text-decoration:none">PDF ↗</a></div>
+    const avg=(a,f)=>a.length?(a.reduce((x,r)=>x+f(r.rr),0)/a.length).toFixed(2):'—';
+    const md=S.mode==='straight'?'straight pass':'worst circle';
+    html+=`<div style="margin:8px 0 6px"><span class="gtag sl">Sleip</span> <span style="font-size:11px;color:var(--muted)">latest · ${gDate(last.d)} · ${S.mode==='straight'?'straight + lunge':'lunge only'}</span> ${trTag(t)} · <a href="${last.pdf}" target="_blank" rel="noopener" style="font-size:11px;color:#0A6E96;text-decoration:none">PDF ↗</a></div>
     <div class="sg" style="margin-bottom:6px">
       <div class="sc"><div class="sv" style="color:${bandColor(S.band)}">${S.band}</div><div class="sl">Asymmetry</div></div>
-      <div class="sc"><div class="sv">${S.po.toFixed(1)} <span style="font-size:12px;color:var(--muted)">RF</span></div><div class="sl">Worst push-off</div></div>
-      <div class="sc"><div class="sv">${S.im.toFixed(1)} <span style="font-size:12px;color:var(--muted)">RF</span></div><div class="sl">Worst landing</div></div>
+      <div class="sc"><div class="sv">${S.po.toFixed(1)} <span style="font-size:12px;color:var(--muted)">RF</span></div><div class="sl">Push-off · ${md}</div></div>
+      <div class="sc"><div class="sv">${S.im.toFixed(1)} <span style="font-size:12px;color:var(--muted)">RF</span></div><div class="sl">Landing · ${md}</div></div>
+      <div class="sc"><div class="sv">${S.rc.po.toFixed(1)} / ${S.rc.im.toFixed(1)}</div><div class="sl">Right circle PO / landing</div></div>
       <div class="sc"><div class="sv">${S.pelvis.toFixed(1)}</div><div class="sl">Pelvis (hinds)</div></div>
       <div class="sc"><div class="sv">${S.hz}</div><div class="sl">Stride freq</div></div>
     </div>
-    <div style="font-size:12px;color:var(--muted);margin:0 0 6px"><span style="color:${bandColor(S.band)};font-weight:500">${S.band}</span> — ${flagText(S.flags)||'no flags'}</div>
-    <div style="font-size:12px;color:var(--muted);margin:0 0 14px">RF clean vs treated (n=${clean.length} / ${treated.length}) — push-off <strong style="color:var(--text)">${avg(clean,x=>x.po)}</strong> vs <strong style="color:var(--text)">${avg(treated,x=>x.po)}</strong> · landing <strong style="color:var(--text)">${avg(clean,x=>x.im)}</strong> vs <strong style="color:var(--text)">${avg(treated,x=>x.im)}</strong>. Slower trot (lower stride freq) reads worse.</div>
-    <div class="card-sub" style="margin-top:8px">RF push-off and landing (Sleip head asymmetry) — lower is better. Hollow points = treated capture.</div><div class="cw h260"><canvas id="cGaitSleip"></canvas></div>`;
+    <div style="font-size:12px;color:var(--muted);margin:0 0 6px"><span style="color:${bandColor(S.band)};font-weight:500">${S.band}</span> — ${flagText(S.flags)||'no flags'}${S.qc?' <span style="color:#B77A15">· '+S.qc+'</span>':''}</div>
+    <div style="font-size:12px;color:var(--muted);margin:0 0 14px">Right circle, clean vs treated (n=${clean.length} / ${treated.length}) — push-off <strong style="color:var(--text)">${avg(clean,x=>x.po)}</strong> vs <strong style="color:var(--text)">${avg(treated,x=>x.po)}</strong> · landing <strong style="color:var(--text)">${avg(clean,x=>x.im)}</strong> vs <strong style="color:var(--text)">${avg(treated,x=>x.im)}</strong>. Slower trot (lower stride freq) reads worse.</div>
+    <div class="card-sub" style="margin-top:8px">RF head asymmetry — straight pass (solid red points) and right circle (lines), lower is better. Hollow points = treated capture.</div><div class="cw h260"><canvas id="cGaitSleip"></canvas></div>`;
   }
   const lr=rh[rh.length-1];
   if(lr){
@@ -414,19 +437,21 @@ function buildGait(){
   let tbl='<table class="cmp-table" style="margin-top:14px"><thead><tr><th>Date</th><th>Tool</th><th style="text-align:left">Asymmetry (limb · phase)</th><th>Push-off</th><th>Landing</th><th>Freq</th><th>Status</th><th>Source</th></tr></thead><tbody>';
   rows.slice().reverse().forEach(r=>{
     let band,flags,po,im,freq='—',st='—';
-    if(r.tool==='sleip'){const S=sleipSummary(r);band=S.band;flags=S.flags;po=S.po.toFixed(1)+' RF';im=S.im.toFixed(1)+' RF';freq=S.hz;st=trTag(treatedOn(r));}
+    if(r.tool==='sleip'){const S=sleipSummary(r);band=S.band+' <span style="font-size:10px;color:var(--muted);font-weight:400">('+(S.mode==='straight'?'straight':'circles')+')</span>';flags=S.flags;po=S.po.toFixed(1)+' RF';im=S.im.toFixed(1)+' RF';freq=S.hz;st=trTag(treatedOn(r));}
     else{band=r.band;flags=r.flags;po=r.poVal+' RF';im=r.imVal+' RF';}
     const note=r.note?`<div style="font-size:11px;color:var(--muted);margin-top:2px">${r.note}</div>`:'';
     tbl+=`<tr><td>${gDate(r.d)}${r.t?' <span style="font-size:10px;color:var(--muted)">'+r.t+'</span>':''}</td><td><span class="gtag ${r.tool==='sleip'?'sl':'rh'}">${r.tool==='sleip'?'Sleip':'RealHorse'}</span></td>
-      <td style="text-align:left"><span style="color:${bandColor(band)};font-weight:500">${band}</span>${flags&&flags.length?' · '+flagText(flags):''}${note}</td>
+      <td style="text-align:left"><span style="color:${bandColor(String(band).split(' <')[0])};font-weight:500">${band}</span>${flags&&flags.length?' · '+flagText(flags):''}${note}</td>
       <td>${po}</td><td>${im}</td><td>${freq}</td><td>${st}</td><td><a href="${r.pdf}" target="_blank" rel="noopener" style="color:#0A6E96;text-decoration:none">PDF ↗</a></td></tr>`;
   });
-  el.innerHTML=html+'<div style="overflow-x:auto">'+tbl+'</tbody></table></div><div style="font-size:11px;color:var(--muted);margin-top:8px">Sleip values are head asymmetry (RF readout), worst of the two lunge circles; RealHorse values are RF deficit in mm. Different scales — compare within a tool.</div>';
+  el.innerHTML=html+'<div style="overflow-x:auto">'+tbl+'</tbody></table></div><div style="font-size:11px;color:var(--muted);margin-top:8px">Sleip values are head asymmetry (RF readout) from the straight pass when there is one, otherwise the worse of the two lunge circles; RealHorse values are RF deficit in mm. Different scales — compare within a tool.</div>';
   if(sl.length){
     const tr=sl.map(r=>treatedOn(r).v===true), SS=sl.map(sleipSummary);
     const ds=(lab,col,f,dash)=>({label:lab,data:SS.map(f),borderColor:col,backgroundColor:tr.map(x=>x?'#FFFFFF':col),pointBorderColor:col,pointBorderWidth:2,pointRadius:5,tension:.25,borderDash:dash||[],fill:false});
     CH.gs=new Chart(document.getElementById('cGaitSleip'),{type:'line',
-      data:{labels:sl.map(r=>gDate(r.d)),datasets:[ds('RF push-off','#C0492B',x=>x.po),ds('RF landing','#0098CC',x=>x.im,[5,4]),ds('Pelvis (hinds)','#9AA0A4',x=>x.pelvis,[2,3])]},
+      data:{labels:sl.map(r=>gDate(r.d)),datasets:[
+        Object.assign(ds('RF push-off · straight','#C0492B',x=>x.mode==='straight'?x.po:null),{showLine:false,pointRadius:7,pointStyle:'rectRot'}),
+        ds('RF push-off · right circle','#D9633F',x=>x.rc.po),ds('RF landing · right circle','#0098CC',x=>x.rc.im,[5,4]),ds('Pelvis (hinds)','#9AA0A4',x=>x.pelvis,[2,3])]},
       options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:12,font:{size:11}}},
         tooltip:{callbacks:{afterTitle:items=>{const r=sl[items[0].dataIndex];const t=treatedOn(r);return 'Stride freq '+r.rr.hz+(t.v===true?' · treated':t.v===false?' · clean':' · treatment unknown');}}}},
         scales:{y:{beginAtZero:true,suggestedMax:1.8,title:{display:true,text:'asymmetry',color:'#706E67',font:{size:10}}}}}});
@@ -444,7 +469,47 @@ function buildAll(){
   buildGait();
 }
 function setView(v,btn){view=v;document.querySelectorAll('.toggle-row .tbtn[onclick^="setView"]').forEach(b=>b.classList.remove('on'));btn.classList.add('on');buildAll();}
-window.addEventListener('load',refreshData);
+window.addEventListener('load',async()=>{await loadGaitLive();refreshData();});
+
+// ── LIVE GAIT DATA ───────────────────────────────────────────────────
+// Readings now live in gait-data.json (the horse's Gait Analysis folder), served by
+// the backend, so the weekly scan can add sessions without a GitHub upload. The
+// GAIT array above is the offline fallback. Auto-read sessions arrive as
+// "pending" and only join the charts once approved here.
+var GAIT_PENDING=[];
+async function loadGaitLive(){
+  const url=getUrl();
+  if(!url)return;
+  try{
+    const r=await fetch(url+'?action=gait');const j=await r.json();
+    if(j&&Array.isArray(j.sessions)&&j.sessions.length){
+      const ok=j.sessions.filter(s=>(s.status||'approved')==='approved');
+      GAIT.length=0;ok.forEach(s=>GAIT.push(s));
+      GAIT_PENDING=j.sessions.filter(s=>s.status==='pending');
+    }
+  }catch(e){}
+  renderGaitPending();
+}
+function gpEsc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function renderGaitPending(){
+  let el=document.getElementById('gaitPending');
+  if(!el){const c=document.getElementById('gaitContent');if(!c)return;el=document.createElement('div');el.id='gaitPending';c.parentNode.insertBefore(el,c);}
+  if(!GAIT_PENDING.length){el.innerHTML='';return;}
+  el.innerHTML='<div class="gp-wrap"><div class="gp-title">'+GAIT_PENDING.length+' new reading'+(GAIT_PENDING.length>1?'s':'')+' from the weekly scan — check against the PDF, then approve</div>'+
+    GAIT_PENDING.map(s=>'<div class="gp-item"><div class="gp-head">'+gpEsc(s.d)+' · '+(s.tool==='sleip'?'Sleip':'RealHorse')+' · '+gpEsc(s.ctx||'')+
+      (s.pdf?' · <a href="'+gpEsc(s.pdf)+'" target="_blank" rel="noopener" style="color:#0A6E96">PDF ↗</a>':'')+'</div>'+
+      '<div class="gp-note">'+gpEsc(s.note||'')+'</div>'+
+      '<div class="gp-btns"><button onclick="gaitDecide(\''+gpEsc(s.id)+'\',\'approved\')">Approve</button><button class="rej" onclick="gaitDecide(\''+gpEsc(s.id)+'\',\'rejected\')">Reject</button></div></div>').join('')+'</div>';
+}
+async function gaitDecide(id,status){
+  const s=GAIT_PENDING.find(x=>x.id===id);if(!s)return;
+  try{const j=await fetch(getUrl(),{method:'POST',body:new URLSearchParams({action:'gaitStatus',id,status})}).then(r=>r.json());if(!(j.success||j.ok))throw new Error(j.error||'failed');}
+  catch(e){alertBox('Could not save — check signal and try again');return;}
+  GAIT_PENDING=GAIT_PENDING.filter(x=>x.id!==id);
+  if(status==='approved'){s.status='approved';GAIT.push(s);}
+  renderGaitPending();buildAll();
+}
+function alertBox(m){const el=document.getElementById('gaitPending');if(el)el.insertAdjacentHTML('afterbegin','<div style="color:#9A2A12;font-size:12px;margin-bottom:6px">'+m+'</div>');}
 </script>
 </body>
 </html>
