@@ -118,6 +118,74 @@ h1{font-size:26px;font-weight:500;letter-spacing:-0.4px;margin-bottom:4px}
 .gp-btns button{font-family:inherit;font-size:12px;font-weight:600;border-radius:7px;padding:6px 14px;cursor:pointer;border:1px solid #00A56A;background:#00A56A;color:#fff}
 .gp-btns button.rej{background:#fff;color:#9A2A12;border-color:#D9A595}
 </style>
+<style id="gait-v2-style">
+.gh-title{font-size:13px;font-weight:600;margin:2px 0 10px}
+.gh-title span{font-weight:400;font-size:11px;color:var(--muted);margin-left:6px}
+.gh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gh-tile{background:var(--bg);border-radius:10px;padding:12px 14px}
+.gh-lab{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.02em}
+.gh-val{font-size:28px;font-weight:500;letter-spacing:-.5px;margin:2px 0 2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gh-val.na{color:var(--muted)}
+.gh-sub{font-size:11.5px;color:var(--text)}
+.gh-sub2{font-size:10.5px;color:var(--muted);margin-top:3px}
+.gh-d{color:var(--muted)}.gh-d.up{color:#C0492B}.gh-d.dn{color:#0E8A57}
+.gh-read{font-size:12.5px;line-height:1.7;margin:12px 0 4px;padding:10px 12px;border-left:3px solid #005F9D;background:#F2F7FA;border-radius:0 8px 8px 0}
+.gchip{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:9px;margin:1px 3px 1px 0;white-space:nowrap;line-height:1.5}
+.gchip.big{font-size:12px;padding:2px 9px;letter-spacing:0}
+.gchip.vm{background:#F7F0DE;color:#8A6A1F}
+.gchip.mi,.gchip.mm{background:#FBE9CC;color:#8A5A0B}
+.gchip.mo{background:#F8DCD3;color:#9A2A12}
+.gchip.se{background:#C0492B;color:#fff}
+.gchip.na{background:#EEE;color:#555}
+.gqc{font-size:11px;color:#8A5A0B;margin-left:4px;cursor:help}
+.gpdf{color:#0A6E96;text-decoration:none;font-size:12px;white-space:nowrap}
+.gt-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:20px 0 8px;padding-top:14px;border-top:1px solid var(--border)}
+.gt-key{display:flex;gap:12px;font-size:11px;color:var(--muted)}
+.gt-key span{display:flex;align-items:center;gap:5px}
+.gt-key .k{display:inline-block;width:18px;height:0;border-top:2.5px solid}
+.gt-key .k.s{border-color:#1C1A16}.gt-key .k.r{border-color:#005F9D}.gt-key .k.l{border-color:#7FA9C9;border-top-style:dashed}
+.gt-foot{font-size:11px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.gsec{font-size:12px;font-weight:600;margin:22px 0 6px;padding-top:14px;border-top:1px solid var(--border)}
+.gsec span{font-weight:400;color:var(--muted);font-size:11px;margin-left:6px}
+.gs-head,.gs-row{display:grid;grid-template-columns:72px 1.2fr 1fr 1fr 2fr 64px;gap:8px;align-items:center}
+.gs-head{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:0 4px 6px;border-bottom:1px solid var(--border)}
+.gs-row{padding:9px 4px;border-bottom:1px solid var(--border);font-size:13px;cursor:pointer}
+.gs-row:hover{background:#FAFBFB}
+.gs-d{font-weight:500}
+.gauto{display:block;font-size:9.5px;font-weight:600;color:#0A6E96;text-transform:uppercase;letter-spacing:.04em}
+.gp{font-size:16px;font-weight:600;margin-right:5px;font-variant-numeric:tabular-nums}
+.gh{font-size:11px;color:var(--muted);margin-left:2px;white-space:nowrap}
+.gna{color:#B0ADA6;font-size:12px}
+.gs-f{line-height:1.3}
+.gs-x{text-align:right;white-space:nowrap}
+.gmore{display:inline-block;margin-left:6px;color:var(--muted);font-size:11px;transition:transform .15s}
+.gs-row.open .gmore{transform:rotate(180deg)}
+.gs-note{display:none;font-size:12px;color:#4A4842;line-height:1.6;padding:8px 10px 12px 84px;border-bottom:1px solid var(--border);background:#FAFBFB}
+.gs-note.open{display:block}
+.gfold{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+.gfold summary{font-size:12px;font-weight:600;cursor:pointer;color:var(--text)}
+.gfold summary span{font-weight:400;color:var(--muted);font-size:11px;margin-left:6px}
+.gs-rh-h,.gs-rh-r{display:grid;grid-template-columns:72px 1fr 60px 70px 1fr 1fr 56px;gap:8px;align-items:center;font-size:12.5px}
+.gs-rh-h{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:10px 0 6px;border-bottom:1px solid var(--border)}
+.gs-rh-r{padding:8px 0 2px}
+.gs-rh-r small{color:var(--muted)}
+.gs-rh-n{font-size:11.5px;color:var(--muted);padding:0 0 8px 80px;border-bottom:1px solid var(--border);line-height:1.5}
+.gfold-ch{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+@media(max-width:640px){
+  .gh-grid{grid-template-columns:1fr 1fr}
+  .gh-grid .gh-tile:first-child{grid-column:1/-1}
+  .gs-head{display:none}
+  .gs-row{grid-template-columns:1fr 1fr 1fr;grid-template-areas:"d d x" "s r l" "f f f";row-gap:6px}
+  .gs-d{grid-area:d}.gs-x{grid-area:x}.gs-f{grid-area:f}
+  .gs-row .gs-c:nth-of-type(2){grid-area:s}.gs-row .gs-c:nth-of-type(3){grid-area:r}.gs-row .gs-c:nth-of-type(4){grid-area:l}
+  .gs-c::before{content:attr(data-l);display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .gs-note{padding-left:10px}
+  .gs-rh-h{display:none}
+  .gs-rh-r{grid-template-columns:1fr 1fr 1fr;font-size:12px}
+  .gs-rh-n{padding-left:0}
+  .gfold-ch{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
 <nav class="mnav">
@@ -138,8 +206,8 @@ h1{font-size:26px;font-weight:500;letter-spacing:-0.4px;margin-bottom:4px}
 <p class="section-label">Objective gait analysis</p>
 
 <div class="card" id="gaitCard" style="border-left:3px solid #005F9D;margin-bottom:24px">
-  <div class="card-title">Gait analysis — RealHorse &amp; Sleip</div>
-  <div class="card-sub">Objective motion data from each analysis. Asymmetry values are lower-is-better; RealHorse overall symmetry is higher-is-better. Sourced from PDFs in the Gait Analysis Drive folder.</div>
+  <div class="card-title">Gait analysis</div>
+  <div class="card-sub">Sleip readings from the Gait Analysis Drive folder. New PDFs are read every Monday and wait below for approval.</div>
   <div id="gaitContent" style="font-size:13px;color:var(--muted)">Loading…</div>
 </div>
 
@@ -1544,7 +1612,10 @@ function buildShockwaveByArea(valid){
   render();
 }
 
-// ── GAIT ANALYSIS ─────────────────────────────────────────────────────
+// ── GAIT ANALYSIS · v2 2026-12-02 ─────────────────────────────────────
+// Layout: (1) right-hind push-off headline — straight / right circle / left circle,
+// (2) one trend chart, pelvis by default, head on a toggle, (3) compact session list
+// (click a row for the reading notes), (4) RealHorse folded underneath.
 function gDate(iso){const p=iso.split('-');return (+p[1])+'/'+(+p[2])+'/'+String(p[0]).slice(2);}
 function bandColor(b){b=(b||'').toLowerCase();
   if(b.indexOf('severe')>-1) return '#C0492B';
@@ -1552,142 +1623,173 @@ function bandColor(b){b=(b||'').toLowerCase();
   if(b.indexOf('mod')>-1) return '#C0492B';     // moderate (no mild) → terracotta
   if(b.indexOf('normal')>-1) return '#00BB77';
   return 'var(--text)';}
-// "R hind mild (push-off) · L fore very mild (push-off) · L hind very mild (landing)"
 function flagText(flags){
   if(!flags||!flags.length) return '';
-  const by={};
-  flags.forEach(f=>{ if(!by[f.limb]) by[f.limb]={sev:f.sev,ph:[]}; by[f.limb].ph.push(f.phase); });
-  return Object.keys(by).map(limb=>{
-    const o=by[limb];
-    const fl=flags.filter(f=>f.limb===limb);
-    const sevs=[...new Set(fl.map(f=>(f.sev||'').toLowerCase()))];
-    const lab=p=>p==='impact'?'landing':p;
-    // same severity on every phase → "R hind mild (push-off + landing)";
-    // different → "R hind (mild push-off + very mild landing)"
-    if(sevs.length<=1){
-      const ph=[...new Set(o.ph)].map(lab).join(' + ');
-      return limb+(sevs[0]?' '+sevs[0]:'')+' ('+ph+')';
-    }
-    return limb+' ('+fl.map(f=>(f.sev||'').toLowerCase()+' '+lab(f.phase)).join(' + ')+')';
-  }).join(' · ');
+  return flags.map(f=>f.limb+' '+(f.sev||'').toLowerCase()+' '+(f.phase==='impact'?'landing':f.phase)).join(' · ');
 }
-// Lunge-by-direction cell: "↱ R  P 1.7 · H 1.1 L" / "↰ L  P 1.2 · H 0.7 R"
 function lungeText(lu,sep){
   if(!lu) return '';
   const one=(k,ic)=>{const x=lu[k]; if(!x) return '';
-    return `${ic} ${k}: P ${x.p!=null?x.p:'—'}${x.h!=null?' · H '+x.h+(x.hS?' '+x.hS:''):''}${x.qc?' <span style="font-size:10px;color:var(--muted)">('+x.qc+')</span>':''}`;};
+    return `${ic} ${k}: P ${x.p!=null?x.p:'—'}${x.h!=null?' · H '+x.h+(x.hS?' '+x.hS:''):''}`;};
   return [one('R','↱'),one('L','↰')].filter(Boolean).join(sep||'<br>');
 }
+const G_SEV={'very mild':'vm','mild':'mi','mild–mod':'mm','mild-mod':'mm','moderate':'mo','severe':'se'};
+const G_SEVSHORT={'very mild':'v.mild','mild':'mild','moderate':'mod','severe':'severe'};
+const G_LIMB={'R fore':'RF','L fore':'LF','R hind':'RH','L hind':'LH'};
+function gSevCls(s){return G_SEV[(s||'').toLowerCase()]||'na';}
+function gChip(f){
+  const ph=f.phase==='impact'?'landing':'push-off';
+  return `<span class="gchip ${gSevCls(f.sev)}" title="${f.limb} ${f.sev} ${ph} asymmetry">${G_LIMB[f.limb]||f.limb} ${ph} · ${G_SEVSHORT[(f.sev||'').toLowerCase()]||f.sev}</span>`;
+}
+function f1(v){return v==null||v===''?'—':Number(v).toFixed(1);}
+function gEsc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+var GAIT_VIEW='pelvis';
+function gaitStraightOk(r){return r.tool==='sleip'&&!r.legacy&&!r.noTrend&&r.pelvis!=null&&!/no straight/i.test(r.ctx||'')&&!(/lunge/i.test(r.ctx||'')&&!/straight/i.test(r.ctx||''));}
 function buildGait(){
   const el=document.getElementById('gaitContent');
   if(!el) return;
   const rows=(GAIT||[]).slice().filter(r=>r&&r.d).sort((a,b)=>a.d.localeCompare(b.d));
   if(!rows.length){
-    el.innerHTML='<div class="gempty">No analyses logged yet. Drop a RealHorse or Sleip PDF into the <strong>Maestro → Gait Analysis</strong> Drive folder, then ask Paul to log it. Back angle, stride, per-limb push-off &amp; landing asymmetry (RealHorse) and head/pelvis asymmetry (Sleip) will trend here as readings accumulate.</div>';
+    el.innerHTML='<div class="gempty">No analyses logged yet. Drop a RealHorse or Sleip PDF into the <strong>Maestro → Gait Analysis</strong> Drive folder; the Monday scan picks it up.</div>';
     return;
   }
-  const latest={};
-  rows.forEach(r=>{latest[r.tool]=r;});
-  const fmt=(v,u)=>v==null?'—':(v+(u||''));
-  const toolName=t=>t==='sleip'?'Sleip':'RealHorse';
-  // Tools ordered newest-first, each tool's tiles kept with its own charts,
-  // so an older tool's last run doesn't read as the card's last update.
-  const toolOrder=Object.keys(latest).sort((a,b)=>latest[b].d.localeCompare(latest[a].d));
-  const tileBlock={};
-  toolOrder.forEach(t=>{
-    let tiles='';
-    const r=latest[t];
-    const n=rows.filter(x=>x.tool===t).length;
-    const first=rows.find(x=>x.tool===t);
-    tiles+=`<div style="margin:18px 0 6px;padding-top:12px;border-top:1px solid var(--border)"><span class="gtag ${t==='sleip'?'sl':'rh'}">${toolName(t)}</span> <span style="font-size:11px;color:var(--muted)">${n} session${n!==1?'s':''}, ${gDate(first.d)} – ${gDate(r.d)}</span></div>`;
-    tiles+=`<div style="margin:0 0 6px;font-size:12px;color:var(--muted)">Latest · <strong style="color:var(--text)">${gDate(r.d)}</strong>${r.ctx?' · '+r.ctx:''}${r.pdf?` · <a href="${r.pdf}" target="_blank" rel="noopener" style="color:#0A6E96;text-decoration:none">PDF ↗</a>`:''}</div>`;
-    tiles+='<div class="sg" style="margin-bottom:6px">';
-    // Asymmetry band tile (with descriptor line beneath the grid)
-    if(r.band) tiles+=`<div class="sc"><div class="sv" style="color:${bandColor(r.band)}">${r.band}</div><div class="sl">Asymmetry</div></div>`;
-    if(r.backAng!=null) tiles+=`<div class="sc"><div class="sv">${r.backAng}°</div><div class="sl">Back angle</div></div>`;
-    if(r.strideLen!=null) tiles+=`<div class="sc"><div class="sv">${r.strideLen}</div><div class="sl">Stride (cm)</div></div>`;
-    if(r.strideCount!=null) tiles+=`<div class="sc"><div class="sv">${r.strideCount}</div><div class="sl">Stride count</div></div>`;
-    if(r.poLimb) tiles+=`<div class="sc"><div class="sv">${r.poVal} <span style="font-size:12px;color:var(--muted)">${r.poLimb}</span></div><div class="sl">Worst push-off</div></div>`;
-    if(r.imLimb) tiles+=`<div class="sc"><div class="sv">${r.imVal} <span style="font-size:12px;color:var(--muted)">${r.imLimb}</span></div><div class="sl">Worst landing</div></div>`;
-    if(r.head!=null) tiles+=`<div class="sc"><div class="sv">${r.head}${r.headSide?' <span style="font-size:12px;color:var(--muted)">'+r.headSide+'</span>':''}</div><div class="sl">Head asym</div></div>`;
-    if(r.pelvis!=null) tiles+=`<div class="sc"><div class="sv">${r.pelvis}${r.pelvSide?' <span style="font-size:12px;color:var(--muted)">'+r.pelvSide+'</span>':''}</div><div class="sl">Pelvis asym</div></div>`;
-    if(r.withers!=null) tiles+=`<div class="sc"><div class="sv">${r.withers}</div><div class="sl">Withers/vert</div></div>`;
-    tiles+='</div>';
-    const ft=flagText(r.flags);
-    if(ft) tiles+=`<div style="font-size:12px;color:var(--muted);margin:0 0 ${r.lunge?'4':'14'}px"><span style="color:${bandColor(r.band)};font-weight:500">${r.band||'Asym'}</span> — ${r.tool==='sleip'?'straight: ':''}${ft}${r.qc?' <span style="font-size:10px">· '+r.qc+'</span>':''}</div>`;
-    if(r.lunge) tiles+=`<div style="font-size:12px;color:var(--muted);margin:0 0 14px">Lunge — ${lungeText(r.lunge,' &nbsp;|&nbsp; ')}</div>`;
-    tileBlock[t]=tiles;
-  });
-  const newest=latest[toolOrder[0]];
-  const summary=`<div style="font-size:13px;margin:4px 0 2px">Most recent analysis: <strong>${gDate(newest.d)}</strong> · ${toolName(newest.tool)}${newest.ctx?' ('+newest.ctx+')':''}</div>`+
-    `<div style="font-size:12px;color:var(--muted)">${toolOrder.slice(1).map(t=>`${toolName(t)} last run ${gDate(latest[t].d)}`).join(' · ')}</div>`;
-  // Detail table
-  let tbl='<table class="cmp-table" style="margin-top:6px"><thead><tr>'+
-    '<th>Date</th><th>Tool</th><th>Straight / overall (limb · phase)</th><th>Lunge (↱ R / ↰ L)</th><th>Back°</th><th>Stride</th><th>Push-off</th><th>Landing</th><th>Source</th></tr></thead><tbody>';
-  rows.slice().reverse().forEach(r=>{
-    const ft=flagText(r.flags);
-    const lg=r.legacy?' <span style="font-size:10px;color:var(--muted)">(2024 scale)</span>':'';
-    const qc=r.qc?` <span style="font-size:10px;color:var(--muted)">(${r.qc})</span>`:'';
-    const asymCell=(r.band?`<span style="color:${bandColor(r.band)};font-weight:500">${r.band}</span>${ft?' · '+ft:''}`:`<span style="color:var(--muted)">${/no straight/i.test(r.ctx||'')?'no straight pass':'—'}</span>`)+lg+qc;
-    const luCell=r.lunge?lungeText(r.lunge):(r.tool==='sleip'&&/lunge/i.test(r.ctx||'')?'<span style="color:var(--muted)">direction not logged</span>':'—');
-    const po=r.poLimb?`${r.poVal} ${r.poLimb}`:(r.pushoff!=null?r.pushoff:'—');
-    const im=r.imLimb?`${r.imVal} ${r.imLimb}`:(r.impact!=null?r.impact:'—');
-    const src=r.pdf?`<a href="${r.pdf}" target="_blank" rel="noopener" style="color:#0A6E96;text-decoration:none">PDF ↗</a>`:'—';
-    tbl+=`<tr><td>${gDate(r.d)}</td>`+
-      `<td><span class="gtag ${r.tool==='sleip'?'sl':'rh'}">${toolName(r.tool)}</span></td>`+
-      `<td style="text-align:left">${asymCell}</td>`+
-      `<td style="text-align:left;font-size:12px;white-space:nowrap">${luCell}</td>`+
-      `<td>${fmt(r.backAng)}</td><td>${fmt(r.strideLen)}</td>`+
-      `<td>${po}</td><td>${im}</td><td>${src}</td></tr>`;
-  });
-  tbl+='</tbody></table>';
-  // Charts use tool-filtered row subsets so each axis only spans its own dates,
-  // and legacy (2024, older Sleip scaling) points are excluded from the magnitude line.
-  const backRows=rows.filter(r=>r.backAng!=null);
-  const strideRows=rows.filter(r=>r.strideLen!=null);
-  const lungeOnly=r=>/lunge/i.test(r.ctx||'')&&!/straight/i.test(r.ctx||'');
-  const sleipRows=rows.filter(r=>!r.legacy&&!r.noTrend&&!lungeOnly(r)&&['head','pelvis','withers'].some(k=>r[k]!=null));
-  const lungeRows=rows.filter(r=>!r.legacy&&r.lunge);
-  const hasLegacySleip=rows.some(r=>r.legacy&&r.tool==='sleip');
-  const lineOpts=extra=>({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:Object.assign({},extra)});
-  const rhSpan=backRows.length?`${gDate(backRows[0].d)} – ${gDate(backRows[backRows.length-1].d)}`:'';
-  const chartsFor={
-    sleip:(sleipRows.length?`<div class="card-sub" style="margin-top:8px">Straight-line passes — head &amp; pelvis push-off asymmetry, lower is better.${hasLegacySleip?' 2024 uses Sleip’s older scaling and isn’t plotted.':''} Lunge passes and failed-QC straights are in the chart below and the table.</div><div class="cw h200"><canvas id="cGaitSleip"></canvas></div>`:'')+
-      (lungeRows.length?`<div class="card-sub" style="margin-top:14px">Lunge by direction — solid = right circle ↱, dashed = left circle ↰. Pelvis = right-hind push-off; head = largest head asymmetry.</div><div class="cw h240"><canvas id="cGaitLunge"></canvas></div>`:''),
-    realhorse:(backRows.length?`<div class="card-sub" style="margin-top:8px">Back movement angle (°) · RealHorse runs ${rhSpan} — no RealHorse analysis since</div><div class="cw h200"><canvas id="cGaitBack"></canvas></div>`:'')+
-      (strideRows.length?`<div class="card-sub" style="margin-top:14px">Stride length (cm) · RealHorse runs ${rhSpan}</div><div class="cw h200"><canvas id="cGaitStride"></canvas></div>`:'')
+  const sl=rows.filter(r=>r.tool==='sleip'&&!r.legacy);
+  const rh=rows.filter(r=>r.tool==='realhorse');
+  const legacy=rows.filter(r=>r.tool==='sleip'&&r.legacy);
+  const pdfA=u=>u?`<a href="${u}" target="_blank" rel="noopener" class="gpdf">PDF ↗</a>`:'';
+
+  // ── 1. Headline: right hind push-off (pelvis) ──
+  const straights=sl.filter(gaitStraightOk);
+  const withDir=k=>sl.filter(r=>r.lunge&&r.lunge[k]&&r.lunge[k].p!=null);
+  const tile=(label,ic,list,get,extra)=>{
+    if(!list.length) return `<div class="gh-tile"><div class="gh-lab">${label}</div><div class="gh-val na">—</div><div class="gh-sub">no reading yet</div></div>`;
+    const cur=list[list.length-1], prev=list[list.length-2];
+    const v=get(cur), pv=prev?get(prev):null;
+    let delta='';
+    if(pv!=null){const dd=Math.round((v-pv)*10)/10;
+      delta=dd===0?`<span class="gh-d">same as ${gDate(prev.d)}</span>`:`<span class="gh-d ${dd>0?'up':'dn'}">${dd>0?'▲':'▼'} ${Math.abs(dd).toFixed(1)} vs ${gDate(prev.d)} (${f1(pv)})</span>`;}
+    const peak=list.reduce((m,r)=>get(r)>get(m)?r:m,list[0]);
+    return `<div class="gh-tile"><div class="gh-lab">${ic?ic+' ':''}${label}</div>`+
+      `<div class="gh-val">${f1(v)}${extra?extra(cur):''}</div>`+
+      `<div class="gh-sub">${gDate(cur.d)}${delta?' · '+delta:''}</div>`+
+      `<div class="gh-sub2">Range ${f1(Math.min(...list.map(get)))}–${f1(get(peak))} over ${list.length} session${list.length>1?'s':''} · peak ${gDate(peak.d)}</div></div>`;
   };
-  el.innerHTML=summary+
-    toolOrder.map(t=>tileBlock[t]+(chartsFor[t]||'')).join('')+
-    `<div style="margin-top:18px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)">All sessions, newest first</div>`+
-    tbl;
-  if(backRows.length){
-    CH.gaitBack=new Chart(document.getElementById('cGaitBack'),{type:'line',
-      data:{labels:backRows.map(r=>gDate(r.d)),datasets:[{label:'Back°',data:backRows.map(r=>r.backAng),borderColor:'#005F9D',backgroundColor:'#005F9D',tension:.25,spanGaps:true,pointRadius:4,fill:false}]},
-      options:lineOpts({y:{beginAtZero:true,suggestedMax:6}})});
+  const bandOf=r=>r.band?` <span class="gchip ${gSevCls(r.band)} big">${r.band}</span>`:'';
+  const head=
+    `<div class="gh-title">Right hind push-off <span>pelvis asymmetry · lower is better · Sleip 2026 scale</span></div>`+
+    `<div class="gh-grid">`+
+      tile('Straight pass','',straights,r=>r.pelvis,bandOf)+
+      tile('Right circle','↱',withDir('R'),r=>r.lunge.R.p)+
+      tile('Left circle','↰',withDir('L'),r=>r.lunge.L.p)+
+    `</div>`;
+  // plain-language line from the latest Sleip day
+  const last=sl[sl.length-1];
+  let read='';
+  if(last){
+    const parts=[];
+    if(gaitStraightOk(last)) parts.push(`straight ${f1(last.pelvis)}${last.band?' ('+last.band.toLowerCase()+')':''}`);
+    else parts.push(/no straight/i.test(last.ctx||'')?'no straight pass':'straight pass not usable');
+    if(last.lunge&&last.lunge.R) parts.push(`right circle ${f1(last.lunge.R.p)}`);
+    if(last.lunge&&last.lunge.L) parts.push(`left circle ${f1(last.lunge.L.p)}`);
+    const other=(last.flags||[]).filter(f=>f.limb!=='R hind');
+    read=`<div class="gh-read"><strong>Latest · ${gDate(last.d)}</strong> — RH ${parts.join(', ')}.`+
+      (other.length?` Also flagged: ${other.map(gChip).join(' ')}`:'')+
+      (last.qc?` <span class="gqc" title="${gEsc(last.qc)}">⚠ ${gEsc(last.qc)}</span>`:'')+` ${pdfA(last.pdf)}</div>`;
   }
-  if(strideRows.length){
-    CH.gaitStride=new Chart(document.getElementById('cGaitStride'),{type:'line',
-      data:{labels:strideRows.map(r=>gDate(r.d)),datasets:[{label:'Stride cm',data:strideRows.map(r=>r.strideLen),borderColor:'#0E8A57',backgroundColor:'#0E8A57',tension:.25,spanGaps:true,pointRadius:4,fill:false}]},
-      options:lineOpts({y:{suggestedMin:180,suggestedMax:215}})});
+
+  // ── 2. Trend chart ──
+  const chartHtml=`<div class="gt-bar"><div class="toggle-row" style="margin:0">`+
+    `<button class="tbtn ${GAIT_VIEW==='pelvis'?'on':''}" data-gv="pelvis">Right hind (pelvis)</button>`+
+    `<button class="tbtn ${GAIT_VIEW==='head'?'on':''}" data-gv="head">Front end (head)</button></div>`+
+    `<div class="gt-key"><span><i class="k s"></i>Straight</span><span><i class="k r"></i>↱ Right circle</span><span><i class="k l"></i>↰ Left circle</span></div></div>`+
+    `<div class="cw h260"><canvas id="cGaitTrend"></canvas></div>`+
+    `<div class="gt-foot">${GAIT_VIEW==='pelvis'
+      ?'Straight-pass dots are coloured by Sleip’s own grade that day (amber = mild, red = moderate). Hollow = Sleip put a warning on that pass. The straight line skips days with no usable straight pass.'
+      :'Head asymmetry, signed: above zero = right-sided, below = left-sided. Largest head value per pass. Hollow = Sleip put a warning on that pass.'}</div>`;
+
+  // ── 3. Session list ──
+  const cell=(p,h,hS,qc)=>p==null&&h==null?'<span class="gna">—</span>':
+    `<span class="gp">${f1(p)}</span><span class="gh">H ${h!=null?f1(h)+(hS?' '+hS:''):'—'}</span>${qc?`<span class="gqc" title="${gEsc(qc)}">⚠</span>`:''}`;
+  const sessRow=r=>{
+    const ok=gaitStraightOk(r);
+    const st=ok?`<span class="gp">${f1(r.pelvis)}</span>${r.band?`<span class="gchip ${gSevCls(r.band)}">${r.band}</span>`:''}<span class="gh">H ${r.head!=null?f1(r.head)+(r.headSide?' '+r.headSide:''):'—'}</span>`
+      :`<span class="gna">${r.noTrend?'failed QC':/no straight/i.test(r.ctx||'')?'none':'—'}</span>`;
+    const lu=r.lunge||{};
+    const flags=(r.flags||[]).map(gChip).join('');
+    const id='gn_'+r.d.replace(/-/g,'');
+    return `<div class="gs-row" data-n="${id}">`+
+      `<div class="gs-d">${gDate(r.d)}${r.src==='auto'?'<span class="gauto">auto</span>':''}</div>`+
+      `<div class="gs-c" data-l="Straight">${st}${r.qc&&ok?`<span class="gqc" title="${gEsc(r.qc)}">⚠</span>`:''}</div>`+
+      `<div class="gs-c" data-l="↱ R circle">${lu.R?cell(lu.R.p,lu.R.h,lu.R.hS,lu.R.qc):'<span class="gna">—</span>'}</div>`+
+      `<div class="gs-c" data-l="↰ L circle">${lu.L?cell(lu.L.p,lu.L.h,lu.L.hS,lu.L.qc):'<span class="gna">—</span>'}</div>`+
+      `<div class="gs-f">${flags||'<span class="gna">no straight-pass flags</span>'}</div>`+
+      `<div class="gs-x">${pdfA(r.pdf)}<span class="gmore">▾</span></div>`+
+      `</div><div class="gs-note" id="${id}">${gEsc(r.note||'')}${r.qc?`<br><em>QC: ${gEsc(r.qc)}</em>`:''}</div>`;
+  };
+  const list=`<div class="gs-head"><div>Date</div><div>Straight</div><div>↱ R circle</div><div>↰ L circle</div><div>Sleip flags (straight)</div><div></div></div>`+
+    sl.slice().reverse().map(sessRow).join('');
+  const listHtml=`<div class="gsec">Sleip sessions <span>big number = RH push-off (pelvis) · H = head · ⚠ = Sleip warning · tap a row for notes</span></div><div class="gs">${list}</div>`;
+
+  // ── 4. RealHorse + 2024 (folded) ──
+  let rhHtml='';
+  if(rh.length){
+    const lastRh=rh[rh.length-1];
+    rhHtml=`<details class="gfold"><summary>RealHorse · ${rh.length} runs ${gDate(rh[0].d)} – ${gDate(lastRh.d)} <span>different scale (mm) — not comparable to Sleip</span></summary>`+
+      `<div class="gs-rh"><div class="gs-rh-h"><div>Date</div><div>Grade</div><div>Back°</div><div>Stride cm</div><div>Worst push-off</div><div>Worst landing</div><div></div></div>`+
+      rh.slice().reverse().map(r=>`<div class="gs-rh-r"><div>${gDate(r.d)}</div><div>${r.band?`<span class="gchip ${gSevCls(r.band)}">${r.band}</span>`:'—'}</div><div>${r.backAng??'—'}</div><div>${r.strideLen??'—'}</div><div>${r.poLimb?r.poVal+' <small>'+(G_LIMB[r.poLimb]||r.poLimb)+'</small>':'—'}</div><div>${r.imLimb?r.imVal+' <small>'+(G_LIMB[r.imLimb]||r.imLimb)+'</small>':'—'}</div><div>${pdfA(r.pdf)}</div></div>`+
+        (r.note?`<div class="gs-rh-n">${gEsc(r.note)}</div>`:'')).join('')+
+      `</div><div class="gfold-ch"><div><div class="gt-foot">Back angle (°)</div><div class="cw h200"><canvas id="cGaitBack"></canvas></div></div><div><div class="gt-foot">Stride length (cm)</div><div class="cw h200"><canvas id="cGaitStride"></canvas></div></div></div></details>`;
   }
-  if(sleipRows.length){
-    const ss=[['head','Head','#C0492B'],['pelvis','Pelvis','#005F9D'],['withers','Withers','#8E6FB8']]
-      .filter(([k])=>sleipRows.some(r=>r[k]!=null)).map(([k,lab,c])=>({label:lab,data:sleipRows.map(r=>r[k]==null?null:r[k]),borderColor:c,backgroundColor:c,tension:.25,spanGaps:true,pointRadius:3}));
-    CH.gaitSleip=new Chart(document.getElementById('cGaitSleip'),{type:'line',
-      data:{labels:sleipRows.map(r=>gDate(r.d)),datasets:ss},
-      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:12,font:{size:11}}}},scales:{y:{beginAtZero:true}}}});
+  let lgHtml='';
+  if(legacy.length){
+    lgHtml=`<details class="gfold"><summary>Sleip 2024 workup · ${legacy.length} sessions <span>older Sleip scale — not plotted</span></summary>`+
+      legacy.slice().reverse().map(r=>`<div class="gs-rh-n" style="padding:8px 0;border-top:1px solid var(--border)"><strong>${gDate(r.d)}</strong> · ${gEsc(r.ctx||'')} · pelvis ${r.pelvis??'—'} ${r.pelvSide||''} · ${(r.flags||[]).map(gChip).join(' ')} ${pdfA(r.pdf)}<br>${gEsc(r.note||'')}</div>`).join('')+`</details>`;
   }
-  if(lungeRows.length){
-    const ld=(lab,dir,key,c,dash)=>({label:lab,data:lungeRows.map(r=>r.lunge[dir]&&r.lunge[dir][key]!=null?r.lunge[dir][key]:null),
-      borderColor:c,backgroundColor:c,borderDash:dash?[6,4]:[],tension:.25,spanGaps:true,pointRadius:3});
-    CH.gaitLunge=new Chart(document.getElementById('cGaitLunge'),{type:'line',
-      data:{labels:lungeRows.map(r=>gDate(r.d)),datasets:[
-        ld('Pelvis ↱ R circle','R','p','#005F9D',false),
-        ld('Pelvis ↰ L circle','L','p','#005F9D',true),
-        ld('Head ↱ R circle','R','h','#C0492B',false),
-        ld('Head ↰ L circle','L','h','#C0492B',true)]},
-      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:12,font:{size:11}}}},scales:{y:{beginAtZero:true}}}});
+
+  el.innerHTML=`<div class="gwrap">${head}${read}${chartHtml}${listHtml}${rhHtml}${lgHtml}</div>`;
+
+  el.querySelectorAll('button[data-gv]').forEach(b=>b.addEventListener('click',()=>{GAIT_VIEW=b.dataset.gv;if(CH.gaitTrend){CH.gaitTrend.destroy();}if(CH.gaitBack)CH.gaitBack.destroy();if(CH.gaitStride)CH.gaitStride.destroy();buildGait();}));
+  el.querySelectorAll('.gs-row').forEach(rw=>rw.addEventListener('click',e=>{if(e.target.closest('a'))return;const n=document.getElementById(rw.dataset.n);if(n){n.classList.toggle('open');rw.classList.toggle('open');}}));
+
+  // chart
+  if(sl.length){
+    const head=GAIT_VIEW==='head';
+    const signed=(v,s)=>v==null?null:(s==='L'?-v:v);
+    const pts=sl.map(r=>{const lu=r.lunge||{};
+      return {d:r.d,
+        s:gaitStraightOk(r)||(head&&r.head!=null&&!r.noTrend&&!r.legacy)?(head?signed(r.head,r.headSide):r.pelvis):null,
+        sQc:!!r.qc, band:r.band,
+        r:lu.R?(head?signed(lu.R.h,lu.R.hS):lu.R.p):null, rQc:!!(lu.R&&lu.R.qc),
+        l:lu.L?(head?signed(lu.L.h,lu.L.hS):lu.L.p):null, lQc:!!(lu.L&&lu.L.qc), row:r};});
+    const sCol=p=>p.band?bandColor(p.band):'#1C1A16';
+    const ds=[
+      {label:'Straight',data:pts.map(p=>p.s),borderColor:'#1C1A16',backgroundColor:pts.map(p=>p.sQc?'#fff':sCol(p)),pointBorderColor:pts.map(sCol),pointBorderWidth:2,pointRadius:pts.map(p=>p.s==null?0:7),pointHoverRadius:9,borderWidth:2.5,tension:0,spanGaps:true,order:0},
+      {label:'↱ Right circle',data:pts.map(p=>p.r),borderColor:'#005F9D',backgroundColor:pts.map(p=>p.rQc?'#fff':'#005F9D'),pointBorderColor:'#005F9D',pointBorderWidth:1.5,pointRadius:4,borderWidth:2,tension:0,spanGaps:true,order:1},
+      {label:'↰ Left circle',data:pts.map(p=>p.l),borderColor:'#7FA9C9',backgroundColor:pts.map(p=>p.lQc?'#fff':'#7FA9C9'),pointBorderColor:'#7FA9C9',pointBorderWidth:1.5,pointRadius:4,borderWidth:1.5,borderDash:[5,4],tension:0,spanGaps:true,order:2}
+    ];
+    const fmtV=v=>v==null?'—':head?(v===0?'0':(Math.abs(v).toFixed(1)+(v<0?' L':' R'))):f1(v);
+    CH.gaitTrend=new Chart(document.getElementById('cGaitTrend'),{type:'line',
+      data:{labels:pts.map(p=>gDate(p.d)),datasets:ds},
+      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+        plugins:{legend:{display:false},tooltip:{callbacks:{
+          label:c=>`${c.dataset.label}: ${fmtV(c.raw)}`,
+          afterBody:items=>{const p=pts[items[0].dataIndex];const out=[];
+            if(!head&&p.band&&p.s!=null) out.push('Sleip grade: '+p.band);
+            if(p.row.qc) out.push('⚠ '+p.row.qc);
+            return out;}}}},
+        scales:{x:{grid:{display:false}},
+          y:head?{suggestedMin:-1.5,suggestedMax:1.5,ticks:{callback:v=>v===0?'0':(Math.abs(v)+(v<0?' L':' R'))},grid:{color:c=>c.tick.value===0?'rgba(0,0,0,.35)':'rgba(0,0,0,.06)'}}
+                :{beginAtZero:true,suggestedMax:2,title:{display:true,text:'RH push-off',font:{size:11}},grid:{color:'rgba(0,0,0,.06)'}}}}});
+  }
+  if(rh.length){
+    const lo=extra=>({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:extra});
+    const backRows=rh.filter(r=>r.backAng!=null), strideRows=rh.filter(r=>r.strideLen!=null);
+    if(backRows.length) CH.gaitBack=new Chart(document.getElementById('cGaitBack'),{type:'line',
+      data:{labels:backRows.map(r=>gDate(r.d)),datasets:[{data:backRows.map(r=>r.backAng),borderColor:'#005F9D',backgroundColor:'#005F9D',tension:0,pointRadius:4}]},
+      options:lo({y:{beginAtZero:true,suggestedMax:6}})});
+    if(strideRows.length) CH.gaitStride=new Chart(document.getElementById('cGaitStride'),{type:'line',
+      data:{labels:strideRows.map(r=>gDate(r.d)),datasets:[{data:strideRows.map(r=>r.strideLen),borderColor:'#0E8A57',backgroundColor:'#0E8A57',tension:0,pointRadius:4}]},
+      options:lo({y:{suggestedMin:180,suggestedMax:215}})});
   }
 }
 
