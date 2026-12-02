@@ -107,6 +107,17 @@ h1{font-size:26px;font-weight:500;letter-spacing:-0.4px;margin-bottom:4px}
 .hsw a.on.w{color:#0A527F}
 @media(max-width:480px){.mnav{flex-wrap:wrap}.hsw{margin:0 0 6px 0}.mnav-links{width:100%}}
 </style>
+<style id="gait-pending-style">
+.gp-wrap{margin:4px 0 16px;padding:12px 14px;border:1px solid #E3A93C;background:#FDF6E8;border-radius:10px}
+.gp-title{font-size:12px;font-weight:600;color:#8A5A0B;margin-bottom:8px}
+.gp-item{padding:9px 0;border-top:1px solid #F1DDB4;font-size:12.5px;line-height:1.5}
+.gp-item:first-of-type{border-top:none}
+.gp-head{font-weight:600;color:#1C1A16}
+.gp-note{color:#5C5850}
+.gp-btns{display:flex;gap:8px;margin-top:6px;align-items:center}
+.gp-btns button{font-family:inherit;font-size:12px;font-weight:600;border-radius:7px;padding:6px 14px;cursor:pointer;border:1px solid #00A56A;background:#00A56A;color:#fff}
+.gp-btns button.rej{background:#fff;color:#9A2A12;border-color:#D9A595}
+</style>
 </head>
 <body>
 <nav class="mnav">
@@ -1579,10 +1590,17 @@ function buildGait(){
   rows.forEach(r=>{latest[r.tool]=r;});
   const fmt=(v,u)=>v==null?'—':(v+(u||''));
   const toolName=t=>t==='sleip'?'Sleip':'RealHorse';
-  let tiles='';
-  Object.keys(latest).forEach(t=>{
+  // Tools ordered newest-first, each tool's tiles kept with its own charts,
+  // so an older tool's last run doesn't read as the card's last update.
+  const toolOrder=Object.keys(latest).sort((a,b)=>latest[b].d.localeCompare(latest[a].d));
+  const tileBlock={};
+  toolOrder.forEach(t=>{
+    let tiles='';
     const r=latest[t];
-    tiles+=`<div style="margin:8px 0 6px"><span class="gtag ${t==='sleip'?'sl':'rh'}">${toolName(t)}</span> <span style="font-size:11px;color:var(--muted)">latest · ${gDate(r.d)}${r.ctx?' · '+r.ctx:''}</span>${r.pdf?` · <a href="${r.pdf}" target="_blank" rel="noopener" style="font-size:11px;color:#0A6E96;text-decoration:none">PDF ↗</a>`:''}</div>`;
+    const n=rows.filter(x=>x.tool===t).length;
+    const first=rows.find(x=>x.tool===t);
+    tiles+=`<div style="margin:18px 0 6px;padding-top:12px;border-top:1px solid var(--border)"><span class="gtag ${t==='sleip'?'sl':'rh'}">${toolName(t)}</span> <span style="font-size:11px;color:var(--muted)">${n} session${n!==1?'s':''}, ${gDate(first.d)} – ${gDate(r.d)}</span></div>`;
+    tiles+=`<div style="margin:0 0 6px;font-size:12px;color:var(--muted)">Latest · <strong style="color:var(--text)">${gDate(r.d)}</strong>${r.ctx?' · '+r.ctx:''}${r.pdf?` · <a href="${r.pdf}" target="_blank" rel="noopener" style="color:#0A6E96;text-decoration:none">PDF ↗</a>`:''}</div>`;
     tiles+='<div class="sg" style="margin-bottom:6px">';
     // Asymmetry band tile (with descriptor line beneath the grid)
     if(r.band) tiles+=`<div class="sc"><div class="sv" style="color:${bandColor(r.band)}">${r.band}</div><div class="sl">Asymmetry</div></div>`;
@@ -1596,9 +1614,13 @@ function buildGait(){
     if(r.withers!=null) tiles+=`<div class="sc"><div class="sv">${r.withers}</div><div class="sl">Withers/vert</div></div>`;
     tiles+='</div>';
     const ft=flagText(r.flags);
-    if(ft) tiles+=`<div style="font-size:12px;color:var(--muted);margin:0 0 ${r.lunge?'4':'14'}px"><span style="color:${bandColor(r.band)};font-weight:500">${r.band||'Asym'}</span> — straight: ${ft}${r.qc?' <span style="font-size:10px">('+r.qc+')</span>':''}</div>`;
+    if(ft) tiles+=`<div style="font-size:12px;color:var(--muted);margin:0 0 ${r.lunge?'4':'14'}px"><span style="color:${bandColor(r.band)};font-weight:500">${r.band||'Asym'}</span> — ${r.tool==='sleip'?'straight: ':''}${ft}${r.qc?' <span style="font-size:10px">· '+r.qc+'</span>':''}</div>`;
     if(r.lunge) tiles+=`<div style="font-size:12px;color:var(--muted);margin:0 0 14px">Lunge — ${lungeText(r.lunge,' &nbsp;|&nbsp; ')}</div>`;
+    tileBlock[t]=tiles;
   });
+  const newest=latest[toolOrder[0]];
+  const summary=`<div style="font-size:13px;margin:4px 0 2px">Most recent analysis: <strong>${gDate(newest.d)}</strong> · ${toolName(newest.tool)}${newest.ctx?' ('+newest.ctx+')':''}</div>`+
+    `<div style="font-size:12px;color:var(--muted)">${toolOrder.slice(1).map(t=>`${toolName(t)} last run ${gDate(latest[t].d)}`).join(' · ')}</div>`;
   // Detail table
   let tbl='<table class="cmp-table" style="margin-top:6px"><thead><tr>'+
     '<th>Date</th><th>Tool</th><th>Straight / overall (limb · phase)</th><th>Lunge (↱ R / ↰ L)</th><th>Back°</th><th>Stride</th><th>Push-off</th><th>Landing</th><th>Source</th></tr></thead><tbody>';
@@ -1628,11 +1650,16 @@ function buildGait(){
   const lungeRows=rows.filter(r=>!r.legacy&&r.lunge);
   const hasLegacySleip=rows.some(r=>r.legacy&&r.tool==='sleip');
   const lineOpts=extra=>({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:Object.assign({},extra)});
-  el.innerHTML=tiles+
-    (backRows.length?'<div class="card-sub" style="margin-top:8px">Back movement angle over time (°)</div><div class="cw h200"><canvas id="cGaitBack"></canvas></div>':'')+
-    (strideRows.length?'<div class="card-sub" style="margin-top:14px">Stride length over time (cm)</div><div class="cw h200"><canvas id="cGaitStride"></canvas></div>':'')+
-    (sleipRows.length?`<div class="card-sub" style="margin-top:14px">Sleip straight-line passes — head &amp; pelvis push-off asymmetry, lower is better.${hasLegacySleip?' 2024 uses Sleip’s older scaling and isn’t plotted.':''} Lunge passes and failed-QC straights are in the table and the chart below.</div><div class="cw h200"><canvas id="cGaitSleip"></canvas></div>`:'')+
-    (lungeRows.length?`<div class="card-sub" style="margin-top:14px">Sleip lunge by direction — solid = right circle ↱, dashed = left circle ↰. Pelvis = right-hind push-off; head = largest head asymmetry.</div><div class="cw h240"><canvas id="cGaitLunge"></canvas></div>`:'')+
+  const rhSpan=backRows.length?`${gDate(backRows[0].d)} – ${gDate(backRows[backRows.length-1].d)}`:'';
+  const chartsFor={
+    sleip:(sleipRows.length?`<div class="card-sub" style="margin-top:8px">Straight-line passes — head &amp; pelvis push-off asymmetry, lower is better.${hasLegacySleip?' 2024 uses Sleip’s older scaling and isn’t plotted.':''} Lunge passes and failed-QC straights are in the chart below and the table.</div><div class="cw h200"><canvas id="cGaitSleip"></canvas></div>`:'')+
+      (lungeRows.length?`<div class="card-sub" style="margin-top:14px">Lunge by direction — solid = right circle ↱, dashed = left circle ↰. Pelvis = right-hind push-off; head = largest head asymmetry.</div><div class="cw h240"><canvas id="cGaitLunge"></canvas></div>`:''),
+    realhorse:(backRows.length?`<div class="card-sub" style="margin-top:8px">Back movement angle (°) · RealHorse runs ${rhSpan} — no RealHorse analysis since</div><div class="cw h200"><canvas id="cGaitBack"></canvas></div>`:'')+
+      (strideRows.length?`<div class="card-sub" style="margin-top:14px">Stride length (cm) · RealHorse runs ${rhSpan}</div><div class="cw h200"><canvas id="cGaitStride"></canvas></div>`:'')
+  };
+  el.innerHTML=summary+
+    toolOrder.map(t=>tileBlock[t]+(chartsFor[t]||'')).join('')+
+    `<div style="margin-top:18px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)">All sessions, newest first</div>`+
     tbl;
   if(backRows.length){
     CH.gaitBack=new Chart(document.getElementById('cGaitBack'),{type:'line',
@@ -1695,11 +1722,52 @@ function setView(v,btn){
 }
 
 // ── INIT ──────────────────────────────────────────────────────────────
-window.addEventListener('load', ()=>{
+window.addEventListener('load', async ()=>{
   const url=getScriptUrl();
+  await loadGaitLive();
   if(url){ refreshData(); }
   else { setStatus('No script URL — open Tracker → Settings to connect'); }
 });
+
+// ── LIVE GAIT DATA ───────────────────────────────────────────────────
+// Readings now live in gait-data.json (the horse's Gait Analysis folder), served by
+// the backend, so the weekly scan can add sessions without a GitHub upload. The
+// GAIT array above is the offline fallback. Auto-read sessions arrive as
+// "pending" and only join the charts once approved here.
+var GAIT_PENDING=[];
+async function loadGaitLive(){
+  const url=getScriptUrl();
+  if(!url)return;
+  try{
+    const r=await fetch(url+'?action=gait');const j=await r.json();
+    if(j&&Array.isArray(j.sessions)&&j.sessions.length){
+      const ok=j.sessions.filter(s=>(s.status||'approved')==='approved');
+      GAIT.length=0;ok.forEach(s=>GAIT.push(s));
+      GAIT_PENDING=j.sessions.filter(s=>s.status==='pending');
+    }
+  }catch(e){}
+  renderGaitPending();
+}
+function gpEsc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function renderGaitPending(){
+  let el=document.getElementById('gaitPending');
+  if(!el){const c=document.getElementById('gaitContent');if(!c)return;el=document.createElement('div');el.id='gaitPending';c.parentNode.insertBefore(el,c);}
+  if(!GAIT_PENDING.length){el.innerHTML='';return;}
+  el.innerHTML='<div class="gp-wrap"><div class="gp-title">'+GAIT_PENDING.length+' new reading'+(GAIT_PENDING.length>1?'s':'')+' from the weekly scan — check against the PDF, then approve</div>'+
+    GAIT_PENDING.map(s=>'<div class="gp-item"><div class="gp-head">'+gpEsc(s.d)+' · '+(s.tool==='sleip'?'Sleip':'RealHorse')+' · '+gpEsc(s.ctx||'')+
+      (s.pdf?' · <a href="'+gpEsc(s.pdf)+'" target="_blank" rel="noopener" style="color:#0A6E96">PDF ↗</a>':'')+'</div>'+
+      '<div class="gp-note">'+gpEsc(s.note||'')+'</div>'+
+      '<div class="gp-btns"><button onclick="gaitDecide(\''+gpEsc(s.id)+'\',\'approved\')">Approve</button><button class="rej" onclick="gaitDecide(\''+gpEsc(s.id)+'\',\'rejected\')">Reject</button></div></div>').join('')+'</div>';
+}
+async function gaitDecide(id,status){
+  const s=GAIT_PENDING.find(x=>x.id===id);if(!s)return;
+  try{const j=await fetch(getScriptUrl(),{method:'POST',body:new URLSearchParams({payload:JSON.stringify({action:'gaitStatus',id,status})})}).then(r=>r.json());if(!(j.success||j.ok))throw new Error(j.error||'failed');}
+  catch(e){alertBox('Could not save — check signal and try again');return;}
+  GAIT_PENDING=GAIT_PENDING.filter(x=>x.id!==id);
+  if(status==='approved'){s.status='approved';GAIT.push(s);}
+  renderGaitPending();buildAll();
+}
+function alertBox(m){const el=document.getElementById('gaitPending');if(el)el.insertAdjacentHTML('afterbegin','<div style="color:#9A2A12;font-size:12px;margin-bottom:6px">'+m+'</div>');}
 </script>
 </body>
 </html>
