@@ -331,6 +331,51 @@
   <div class="note">Right-side dominance noted in 13 of 35 sessions. Low back / glutes present in 21 of 35 sessions and has never fully cleared. Aug 2024 showed significant left-side restriction (neck, shoulder, triceps, glutes) consistent with compensation pattern pre-diagnosis.</div>
   <div id="regionTimeline" class="region-timeline" style="display:none"></div>
 </div>
+<style id="pt-style">
+.pt-provs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.pt-prov{background:#F4F7F7;border-radius:10px;padding:12px 14px}
+.pt-pk{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#706E67;font-weight:600}
+.pt-pn{font-size:15px;font-weight:600;margin:2px 0 6px}
+.pt-pl{font-size:12px;color:#3E3C37;line-height:1.7}
+.pt-mute{color:#9A978F}
+.pt-chip{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:8px}
+.pt-chip.pt-g{background:#DDF3E8;color:#0F6E46}.pt-chip.pt-n{background:#ECECE8;color:#5F5E5A}.pt-chip.pt-b{background:#F8DCD3;color:#9A2A12}
+.pt-due{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:8px;background:#E7ECEC;color:#3E3C37}
+.pt-due.now{background:#FBEAA6;color:#6B5300}.pt-due.late{background:#F8DCD3;color:#9A2A12}
+.pt-sec{font-size:12.5px;font-weight:600;margin:22px 0 6px;padding-top:14px;border-top:1px solid rgba(0,0,0,.08)}
+.pt-sec span{font-weight:400;color:#706E67;font-size:11px;margin-left:6px}
+.pt-key{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:#5F5E5A;margin-bottom:8px}
+.pt-key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.pt-grid{overflow-x:auto}
+.pt-gh,.pt-gr{display:grid;gap:6px;align-items:center;min-width:420px}
+.pt-gh{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:#706E67;padding:0 0 5px;border-bottom:1px solid rgba(0,0,0,.08)}
+.pt-gh>div:last-child,.pt-n{text-align:right}
+.pt-rg{font-size:10.5px;color:#706E67;text-transform:uppercase;letter-spacing:.06em;padding:9px 0 2px;min-width:420px}
+.pt-gr{padding:3px 0;border-bottom:1px solid rgba(0,0,0,.04);font-size:12px}
+.pt-gr.every{background:#F4F7F7;border-radius:6px;box-shadow:inset 0 0 0 1.5px #1C1A16}
+.pt-seg{font-weight:600;padding-left:6px}
+.pt-c{display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap}
+.pt-dot{width:10px;height:10px;border-radius:50%;flex:none}
+.pt-ls{font-size:10.5px;color:#5F5E5A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt-n{font-size:11.5px;font-weight:600;color:#3E3C37;padding-right:6px}
+.pt-rom{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border:1.5px solid;border-radius:8px;margin:1px 3px 1px 0;white-space:nowrap}
+.pt-ok{font-size:11px;color:#0F6E46}
+.pt-foot{font-size:11px;color:#706E67;margin-top:6px}
+.pt-v{padding:10px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+.pt-vh{font-size:12.5px}
+.pt-vh a{color:#0A6E96;text-decoration:none}
+.pt-auto{font-size:9.5px;font-weight:700;color:#0A6E96;text-transform:uppercase;letter-spacing:.04em}
+.pt-vt{font-size:12.5px;line-height:1.6;margin:4px 0;color:#1C1A16}
+.pt-vm{font-size:11.5px;color:#5F5E5A;line-height:1.6}
+.pt-vm b{color:#3E3C37;font-weight:600}
+@media(max-width:640px){.pt-provs{grid-template-columns:1fr}.pt-ls{display:none}.pt-gh,.pt-gr,.pt-rg{min-width:0}.pt-gh{font-size:9.5px}}
+</style>
+<div class="card" id="ptCard" style="margin-top:24px;border-left:3px solid #1E8E63">
+  <div class="card-title">Chiropractic &amp; acupuncture</div>
+  <div class="card-sub">Read from the reports in Bodywork → Chiropractic (and Acupuncture once added). New reports are picked up by the Monday scan.</div>
+  <div id="ptContent" style="font-size:13px;color:var(--muted)">Loading…</div>
+</div>
+
 <div class="notes-section">
   <div class="notes-title">Recent session notes</div>
   <div id="sessionNotes"></div>
@@ -864,12 +909,108 @@ function delSelf(fileId){
   renderAll();
 }
 
+
+// ── CHIROPRACTIC & ACUPUNCTURE (v1 2026-12-04) ─────────────────────────
+// Data: bodywork-data.json → chiro[] (Dr. Kishbaugh, parsed from her ChiroSimple reports)
+// and acu[] (Dr. Marusich, schema once her notes arrive). Served by the same backend read.
+var CHIRO=[{"id": "2026-09-24|chiro", "d": "2026-09-24", "kind": "chiro", "prov": "Dr. Renee Kishbaugh", "type": "Initial", "trend": null, "phase": "corrective", "subj": "Maestro was seen today for the following issue(s). Maestro has been demonstrating stiffness in the overall and not been performing as usual. The issue started 2 year(s) ago. Maestro has previously received chiropractic care. He has a history of issues with the coffin joints, C6/7. He gets his hocks/stifle and SI joints injected monthly. Owner/ handler indicated previous x-ray studies were performed. and Owner/handler indicated a previous ultrasound was performed. Maestro's regular activities include: show jumping. The ferrier has him in bar shoes currently. His last adjustment was 8/2025. Here to check his alignment.", "head": "lowered", "topline": null, "gait": "hip-hiking was present on and shortened stride in the left front leg, right front leg, left rear leg, and right rear leg", "rom": {"Cervical Spine": ["extension", "left rotation", "right rotation"], "Shoulder": ["extension on the left", "extension on the right"], "Elbow": ["flexion on the left"], "Carpus": [], "Hips": ["flexion on the left", "flexion on the right"], "Stifle": [], "Hock/talocrural": [], "Fetlock": [], "Tail": ["extension"]}, "adj": {"Head & Cervical": [{"seg": "TMJ", "lst": ["L", "R"]}, {"seg": "C1", "lst": ["L-Superior", "Posterior", "R-Superior"]}, {"seg": "C2", "lst": ["Posterior"]}, {"seg": "C3", "lst": ["L", "Posterior"]}, {"seg": "C4", "lst": ["Posterior", "R"]}, {"seg": "C6", "lst": ["L", "Posterior"]}, {"seg": "C7", "lst": ["L", "Posterior"]}], "Thoracic": [{"seg": "T8", "lst": ["Posterior"]}, {"seg": "T9", "lst": ["Posterior"]}, {"seg": "T10", "lst": ["Posterior"]}, {"seg": "T14", "lst": ["Posterior"]}, {"seg": "T18", "lst": ["L", "Posterior"]}], "Lumbar": [{"seg": "L1", "lst": ["L", "Posterior"]}, {"seg": "L2", "lst": ["L", "Posterior"]}, {"seg": "L4", "lst": ["Posterior"]}, {"seg": "L5", "lst": ["Posterior"]}, {"seg": "L6", "lst": ["Posterior"]}], "Pelvic Area": [{"seg": "Sacrum base", "lst": ["Posterior"]}, {"seg": "Pelvis", "lst": ["PI-L", "PI-R"]}], "Extremities": [{"seg": "Scapula", "lst": ["L-Medial", "R-Medial"]}, {"seg": "Glenohumeral Joint", "lst": ["L-Anterior", "L-Lateral", "R-Anterior", "R-Lateral"]}, {"seg": "Elbow", "lst": ["L-Lateral Radius"]}]}, "assess": "Maestro is currently in the corrective phase of care. Chiropractic adjustments to the adjusted areas were well tolerated. Provided that the recommended treatment plan is followed, I expect Maestro's condition to improve favorably.", "freq": "once in 4 weeks", "home": "continue with current activity level", "file": "Kishbaugh Maestro_09242026_Initial.pdf", "pdf": "https://drive.google.com/file/d/1rsKI8VLluOyuHJHashrwike3H5Wpo3iz/view", "fileId": "1rsKI8VLluOyuHJHashrwike3H5Wpo3iz", "status": "approved", "src": "auto", "read": "2026-12-04"}, {"id": "2026-10-22|chiro", "d": "2026-10-22", "kind": "chiro", "prov": "Dr. Renee Kishbaugh", "type": "Follow-up", "trend": "better", "phase": "long term wellness", "subj": "Maestro was seen today for a follow-up chiropractic visit, relating to their previous issue(s). Overall, Maestro has been doing better since the last visit. He had his SI joints injected the end of September. Here to check his alignment.", "head": "normal", "topline": "normal", "gait": "shortened stride in the left front leg, right front leg, left rear leg, and right rear leg", "rom": {"Cervical Spine": ["right lateral flexion"], "Shoulder": ["extension on the left", "extension on the right"], "Elbow": [], "Carpus": [], "Hips": ["flexion on the left", "flexion on the right"], "Stifle": [], "Hock/talocrural": [], "Fetlock": [], "Tail": []}, "adj": {"Head & Cervical": [{"seg": "C1", "lst": ["Posterior", "R-Superior"]}, {"seg": "C3", "lst": ["L", "Posterior"]}, {"seg": "C4", "lst": ["Posterior", "R"]}, {"seg": "C5", "lst": ["Posterior", "R"]}], "Thoracic": [{"seg": "T9", "lst": ["Posterior"]}, {"seg": "T10", "lst": ["L", "Posterior"]}, {"seg": "T14", "lst": ["L", "Posterior"]}, {"seg": "T15", "lst": ["L", "Posterior"]}, {"seg": "T18", "lst": ["Posterior"]}], "Lumbar": [{"seg": "L1", "lst": ["Posterior"]}, {"seg": "L5", "lst": ["Posterior"]}, {"seg": "L6", "lst": ["Posterior"]}], "Pelvic Area": [{"seg": "Sacrum base", "lst": ["Posterior"]}, {"seg": "Pelvis", "lst": ["PI-L", "PI-R"]}], "Extremities": [{"seg": "Scapula", "lst": ["L-Medial", "R-Medial"]}, {"seg": "Glenohumeral Joint", "lst": ["L-Anterior", "L-Lateral", "R-Anterior"]}]}, "assess": "Maestro is currently in the long term wellness phase of care. Chiropractic adjustments to the adjusted areas were well tolerated. The patient's condition is stable. Considering Maestro's condition, though they're stable now, I do expect periodic flare-ups, resulting in more acute care as these occur.", "freq": "once in 6 weeks", "home": "continue with current activity level", "file": "Kishbaugh Maestro_10222026_Followup.pdf", "pdf": "https://drive.google.com/file/d/18N31B1v9DpXCgBG6pNJNx9yKP0IYFSzK/view", "fileId": "18N31B1v9DpXCgBG6pNJNx9yKP0IYFSzK", "status": "approved", "src": "auto", "read": "2026-12-04"}, {"id": "2026-12-03|chiro", "d": "2026-12-03", "kind": "chiro", "prov": "Dr. Renee Kishbaugh", "type": "Follow-up", "trend": "worse", "phase": "long term wellness", "subj": "Maestro has been scheduled with me for a general non-injury related chiropractic checkup. Overall, Maestro has been doing worse since the last visit. The past month his movement quality has declined. He is not moving freely, right hind lameness is slightly worse and he has some left front lameness and reluctant to canter.", "head": "lowered", "topline": null, "gait": "shortened stride in the left front leg, right rear leg", "rom": {"Cervical Spine": ["extension"], "Shoulder": ["extension on the left"], "Elbow": ["flexion on the left"], "Carpus": [], "Hips": ["flexion on the right"], "Stifle": [], "Hock/talocrural": [], "Fetlock": [], "Tail": []}, "adj": {"Head & Cervical": [{"seg": "TMJ", "lst": ["R"]}, {"seg": "C1", "lst": ["Posterior", "R-Superior"]}, {"seg": "C4", "lst": ["L", "Posterior"]}, {"seg": "C5", "lst": ["L", "Posterior"]}], "Thoracic": [{"seg": "T8", "lst": ["Posterior"]}, {"seg": "T10", "lst": ["Posterior"]}, {"seg": "T16", "lst": ["Posterior"]}, {"seg": "T17", "lst": ["Posterior"]}], "Lumbar": [{"seg": "L1", "lst": ["L", "Posterior"]}, {"seg": "L2", "lst": ["Posterior", "R"]}, {"seg": "L4", "lst": ["L", "Posterior"]}, {"seg": "L5", "lst": ["Posterior"]}, {"seg": "L6", "lst": ["Posterior", "R"]}], "Pelvic Area": [{"seg": "Sacrum base", "lst": ["Posterior"]}, {"seg": "Pelvis", "lst": ["PI-L", "PI-R"]}], "Extremities": [{"seg": "Scapula", "lst": ["L-Medial", "R-Medial"]}, {"seg": "Glenohumeral Joint", "lst": ["L-Anterior", "L-Lateral", "R-Anterior"]}, {"seg": "Elbow", "lst": ["L", "L-Compressed"]}]}, "assess": "Maestro is currently in the long term wellness phase of care. Chiropractic adjustments to the adjusted areas were well tolerated. Considering Maestro's condition, though they're stable now, I do expect periodic flare-ups, resulting in more acute care as these occur.", "freq": "once in 4 to 6 weeks", "home": "continue with current activity level", "file": "Kishbaugh Maestro_12032026_Followup.pdf", "pdf": "https://drive.google.com/file/d/1LzgPaKpPU8FZvwQ70LGBNCPmB9pNG_vk/view", "fileId": "1LzgPaKpPU8FZvwQ70LGBNCPmB9pNG_vk", "status": "approved", "src": "auto", "read": "2026-12-04"}], ACU=[];  // built-in fallback; live copy comes from the backend
+var PT_SIDE={L:'#00719C',R:'#D9633F',B:'#8F8C84',C:'#B4B2A9'};
+function ptEsc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function ptD(iso){var p=iso.split('-');return (+p[1])+'/'+(+p[2])+'/'+p[0].slice(2);}
+function ptAdd(iso,days){var d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+days);return d.toISOString().slice(0,10);}
+function ptToday(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+// side of an adjustment from its listings: L / R / B (both) / C (central, posterior only)
+function ptSide(lst){var l=false,r=false;(lst||[]).forEach(function(x){
+  if(/^PI-L|^L(\b|-)/.test(x))l=true; if(/^PI-R|^R(\b|-)/.test(x))r=true;});
+  return l&&r?'B':l?'L':r?'R':'C';}
+function ptLst(lst){return (lst||[]).map(function(x){return x.replace('Posterior','P').replace('Superior','sup').replace('Medial','med').replace('Anterior','ant').replace('Lateral','lat').replace('Compressed','comp').replace(' Radius',' radius').replace('Caudal ','caud ');}).join(' · ');}
+var PT_SEG_ORDER=['TMJ','C1','C2','C3','C4','C5','C6','C7','T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12','T13','T14','T15','T16','T17','T18','L1','L2','L3','L4','L5','L6','Sacrum base','Sacrum apex','Pelvis','Coccyx','Scapula','Glenohumeral Joint','Elbow','Carpus','Hip','Stifle','Hock','Fetlock'];
+var PT_REGION_ORDER=['Head & Cervical','Thoracic','Lumbar','Pelvic Area','Extremities'];
+var PT_JOINTS=['Cervical Spine','Shoulder','Elbow','Carpus','Hips','Stifle','Hock/talocrural','Fetlock','Tail'];
+function ptRom(arr){
+  // "extension on the left","extension on the right" → "ext L·R"; "left rotation" → "rot L"
+  var by={};
+  (arr||[]).forEach(function(x){
+    var m=x.match(/^(\w+(?: \w+)?) on the (left|right)$/), mv, sd='';
+    if(m){mv=m[1];sd=m[2]==='left'?'L':'R';}
+    else{var m2=x.match(/^(left|right) (.+)$/); if(m2){mv=m2[2];sd=m2[1]==='left'?'L':'R';} else mv=x;}
+    mv=mv.replace('extension','ext').replace('lateral flexion','lat flex').replace('flexion','flex').replace('rotation','rot');
+    (by[mv]=by[mv]||[]); if(sd&&by[mv].indexOf(sd)<0) by[mv].push(sd);
+  });
+  return Object.keys(by).map(function(k){var s=by[k].sort();return {t:k+(s.length?' '+s.join('·'):''),side:s.length===2?'B':s[0]||'C'};});
+}
+function ptWeeks(freq){var n=(freq||'').match(/(\d+)(?:\s*to\s*(\d+))?\s*weeks/);return n?[+n[1],+(n[2]||n[1])]:null;}
+function renderProviders(){
+  var el=document.getElementById('ptContent'); if(!el) return;
+  var C=(CHIRO||[]).filter(function(r){return r.status!=='rejected';}).sort(function(a,b){return a.d<b.d?-1:1;});
+  var html='';
+  // ── provider cards
+  var last=C[C.length-1];
+  var tr={better:['better','pt-g'],same:['about the same','pt-n'],worse:['worse','pt-b']};
+  var due='';
+  if(last){var wk=ptWeeks(last.freq);
+    if(wk){var a=ptAdd(last.d,wk[0]*7),b=ptAdd(last.d,wk[1]*7),t=ptToday();
+      due='<div class="pt-due'+(t>b?' late':t>=a?' now':'')+'">Next due '+ptD(a)+(b!==a?' – '+ptD(b):'')+(t>b?' · overdue':t>=a?' · in window':'')+'</div>';}}
+  html+='<div class="pt-provs">'+
+    '<div class="pt-prov"><div class="pt-pk">Chiropractic</div><div class="pt-pn">Dr. Renee Kishbaugh</div>'+
+    (last?'<div class="pt-pl">Last visit <b>'+ptD(last.d)+'</b> · '+C.length+' visit'+(C.length>1?'s':'')+' since '+ptD(C[0].d)+'</div>'+
+      (last.trend?'<div class="pt-pl">You reported: <span class="pt-chip '+tr[last.trend][1]+'">'+tr[last.trend][0]+' since last visit</span></div>':'')+
+      '<div class="pt-pl">'+ptEsc((last.phase||'')+' phase')+' · '+ptEsc(last.freq||'')+'</div>'+due
+      :'<div class="pt-pl">No visits yet.</div>')+'</div>'+
+    '<div class="pt-prov"><div class="pt-pk">Acupuncture</div><div class="pt-pn">Dr. Marusich</div>'+
+    (ACU&&ACU.length?'<div class="pt-pl">Last visit <b>'+ptD(ACU[ACU.length-1].d)+'</b> · '+ACU.length+' visits</div>'
+      :'<div class="pt-pl pt-mute">Notes not added yet. Once her reports are in Bodywork → Acupuncture they’ll show here.</div>')+'</div>'+
+  '</div>';
+  if(!C.length){el.innerHTML=html;return;}
+
+  // ── adjustment grid: segment × visit
+  var segs={};
+  C.forEach(function(v,vi){PT_REGION_ORDER.concat(Object.keys(v.adj||{})).forEach(function(rg){(v.adj[rg]||[]).forEach(function(a){
+    var k=a.seg; if(!segs[k]) segs[k]={rg:rg,cells:{}}; segs[k].cells[vi]=a.lst;});});});
+  var keys=Object.keys(segs).sort(function(a,b){var ia=PT_SEG_ORDER.indexOf(a),ib=PT_SEG_ORDER.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib);});
+  var head='<div class="pt-gh"><div></div>'+C.map(function(v){return '<div>'+ptD(v.d)+'</div>';}).join('')+'<div>Visits</div></div>';
+  var rows='',prevRg='';
+  keys.forEach(function(k){
+    var s=segs[k], n=Object.keys(s.cells).length, all=n===C.length;
+    if(s.rg!==prevRg){rows+='<div class="pt-rg">'+ptEsc(s.rg)+'</div>';prevRg=s.rg;}
+    rows+='<div class="pt-gr'+(all&&C.length>1?' every':'')+'"><div class="pt-seg">'+ptEsc(k.replace('Glenohumeral Joint','Shoulder (GH)'))+'</div>'+
+      C.map(function(v,vi){var l=s.cells[vi]; if(!l) return '<div class="pt-c"></div>';
+        var sd=ptSide(l); return '<div class="pt-c"><span class="pt-dot" style="background:'+PT_SIDE[sd]+'"></span><span class="pt-ls">'+ptEsc(ptLst(l))+'</span></div>';}).join('')+
+      '<div class="pt-n">'+n+'/'+C.length+'</div></div>';
+  });
+  var cols='grid-template-columns:110px repeat('+C.length+',minmax(0,1fr)) 46px';
+  html+='<div class="pt-sec">What she adjusted <span>one row per segment · dot = side · ringed rows were adjusted every visit</span></div>'+
+    '<div class="pt-key"><span><i style="background:'+PT_SIDE.L+'"></i>left</span><span><i style="background:'+PT_SIDE.R+'"></i>right</span><span><i style="background:'+PT_SIDE.B+'"></i>both sides</span><span><i style="background:'+PT_SIDE.C+'"></i>posterior / midline</span><span class="pt-mute">P = posterior · sup = superior · med = medial · ant = anterior · lat = lateral · PI = posterior-inferior ilium</span></div>'+
+    '<div class="pt-grid"><style>.pt-grid .pt-gh,.pt-grid .pt-gr{'+cols+'}@media(max-width:640px){.pt-grid .pt-gh,.pt-grid .pt-gr{grid-template-columns:84px repeat('+C.length+',minmax(0,1fr)) 30px}}</style>'+head+rows+'</div>';
+
+  // ── range of motion grid: joint × visit
+  var rom='<div class="pt-gh"><div></div>'+C.map(function(v){return '<div>'+ptD(v.d)+'</div>';}).join('')+'<div></div></div>';
+  PT_JOINTS.forEach(function(j){
+    if(!C.some(function(v){return v.rom&&v.rom[j]&&v.rom[j].length;})) return;
+    rom+='<div class="pt-gr"><div class="pt-seg">'+ptEsc(j.replace('Hock/talocrural','Hock').replace('Cervical Spine','Neck'))+'</div>'+
+      C.map(function(v){var x=v.rom&&v.rom[j]; if(!x) return '<div class="pt-c pt-mute">—</div>'; if(!x.length) return '<div class="pt-c pt-ok">normal</div>';
+        return '<div class="pt-c">'+ptRom(x).map(function(o){return '<span class="pt-rom" style="border-color:'+PT_SIDE[o.side]+';color:'+(o.side==='C'?'#5F5E5A':PT_SIDE[o.side])+'">'+ptEsc(o.t)+'</span>';}).join('')+'</div>';}).join('')+'<div></div></div>';
+  });
+  var normal=PT_JOINTS.filter(function(j){return !C.some(function(v){return v.rom&&v.rom[j]&&v.rom[j].length;});}).map(function(j){return j.replace('Hock/talocrural','hock').replace('Cervical Spine','neck').toLowerCase();});
+  html+='<div class="pt-sec">Restricted range of motion <span>passive ROM she found limited · side coloured as above</span></div>'+
+    '<div class="pt-grid">'+rom+'</div>'+(normal.length?'<div class="pt-foot">Normal at every visit: '+normal.join(', ')+'.</div>':'');
+
+  // ── visit notes
+  html+='<div class="pt-sec">Visit notes <span>newest first</span></div>'+C.slice().reverse().map(function(v){
+    return '<div class="pt-v"><div class="pt-vh"><b>'+ptD(v.d)+'</b> · '+ptEsc(v.type)+(v.trend?' · <span class="pt-chip '+tr[v.trend][1]+'">'+tr[v.trend][0]+' since last</span>':'')+
+      (v.src==='auto'?' <span class="pt-auto">auto</span>':'')+(v.pdf?' · <a href="'+v.pdf+'" target="_blank" rel="noopener">PDF ↗</a>':'')+'</div>'+
+      '<div class="pt-vt">'+ptEsc(v.subj)+'</div>'+
+      '<div class="pt-vm">'+[v.gait?'<b>Gait:</b> '+ptEsc(v.gait):'',v.head?'<b>Head:</b> '+ptEsc(v.head):'',v.topline?'<b>Topline:</b> '+ptEsc(v.topline):'',v.freq?'<b>Next:</b> '+ptEsc(v.freq):''].filter(Boolean).join(' · ')+'</div></div>';
+  }).join('');
+  el.innerHTML=html;
+}
+
 function loadLive(){
   fetch(EXEC_URL+'?action=read')
     .then(function(r){return r.json();})
-    .then(function(d){if(d&&d.sessions&&d.sessions.length)S=d.sessions;})
+    .then(function(d){if(d&&d.sessions&&d.sessions.length)S=d.sessions;if(d&&d.chiro&&d.chiro.length)CHIRO=d.chiro;if(d&&d.acu)ACU=d.acu;})
     .catch(function(){})
-    .finally(function(){renderAll();});
+    .finally(function(){renderAll();try{renderProviders();}catch(e){console.error(e);}});
 }
 entReset();
 queueFlush();
