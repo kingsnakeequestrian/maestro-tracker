@@ -118,6 +118,146 @@ h1{font-size:26px;font-weight:500;letter-spacing:-0.4px;margin-bottom:4px}
 .gp-btns button{font-family:inherit;font-size:12px;font-weight:600;border-radius:7px;padding:6px 14px;cursor:pointer;border:1px solid #00A56A;background:#00A56A;color:#fff}
 .gp-btns button.rej{background:#fff;color:#9A2A12;border-color:#D9A595}
 </style>
+<style id="gait-v2-style">
+.gh-title{font-size:13px;font-weight:600;margin:2px 0 10px}
+.gh-title span{font-weight:400;font-size:11px;color:var(--muted);margin-left:6px}
+.gh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gh-tile{background:var(--bg);border-radius:10px;padding:12px 14px}
+.gh-lab{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.02em}
+.gh-val{font-size:28px;font-weight:500;letter-spacing:-.5px;margin:2px 0 2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gh-val.na{color:var(--muted)}
+.gh-sub{font-size:11.5px;color:var(--text)}
+.gh-sub2{font-size:10.5px;color:var(--muted);margin-top:3px}
+.gh-d{color:var(--muted)}.gh-d.up{color:#C0492B}.gh-d.dn{color:#0E8A57}
+.gh-read{font-size:12.5px;line-height:1.7;margin:12px 0 4px;padding:10px 12px;border-left:3px solid #005F9D;background:#F2F7FA;border-radius:0 8px 8px 0}
+.gchip{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:9px;margin:1px 3px 1px 0;white-space:nowrap;line-height:1.5}
+.gchip.big{font-size:12px;padding:2px 9px;letter-spacing:0}
+.gchip.vm{background:#F7F0DE;color:#8A6A1F}
+.gchip.mi,.gchip.mm{background:#FBE9CC;color:#8A5A0B}
+.gchip.mo{background:#F8DCD3;color:#9A2A12}
+.gchip.se{background:#C0492B;color:#fff}
+.gchip.na{background:#EEE;color:#555}
+.gqc{font-size:11px;color:#8A5A0B;margin-left:4px;cursor:help}
+.gpdf{color:#0A6E96;text-decoration:none;font-size:12px;white-space:nowrap}
+.gt-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:20px 0 8px;padding-top:14px;border-top:1px solid var(--border)}
+.gt-key{display:flex;gap:12px;font-size:11px;color:var(--muted)}
+.gt-key span{display:flex;align-items:center;gap:5px}
+.gt-key .k{display:inline-block;width:18px;height:0;border-top:2.5px solid}
+.gt-key .k.s{border-color:#1C1A16}.gt-key .k.r{border-color:#005F9D}.gt-key .k.l{border-color:#7FA9C9;border-top-style:dashed}
+.gt-foot{font-size:11px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.gv{display:inline-block;font-weight:600;font-variant-numeric:tabular-nums;padding:0 6px;border-radius:6px;line-height:1.45;margin-right:4px}
+.gv.big{padding:0 10px;border-radius:9px}
+.gv.green{background:#DDF3E8;color:#0F6E46}.gv.grey{background:#D9D9D9;color:#3A3A3A}
+.gv.yellow{background:#F7D44A;color:#3B2E00}.gv.orange{background:#F57F17;color:#fff}.gv.red{background:#D93025;color:#fff}
+.gp .gv,.gp.gv{font-size:15px}
+.gh .gv{font-size:11px;font-weight:600;padding:0 4px;margin:0 1px}
+.gw{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-left:3px}
+.gw.green{color:#0F6E46}.gw.grey{color:#6E6E6E}.gw.yellow{color:#8F7000}.gw.orange{color:#C25E00}.gw.red{color:#B3261E}
+.gchip.vm{background:#E6E6E6;color:#4A4A4A}
+.gchip.mi,.gchip.mm{background:#FBEAA6;color:#6B5300}
+.gchip.mo{background:#FCD2AE;color:#9A4A00}
+.gchip.se{background:#D93025;color:#fff}
+.sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.sp{background:var(--bg);border-radius:10px;padding:10px 12px 8px;min-width:0}
+.sp.failed{opacity:.6}
+.sp-h{display:flex;justify-content:space-between;gap:6px;font-size:12px;font-weight:600;margin-bottom:4px}
+.sp-h i{font-style:normal;font-weight:400;color:var(--muted);font-size:11px;margin-left:4px}
+.sp-h .gqc{font-weight:400;font-size:10.5px;text-align:right}
+.sp-ax{display:grid;grid-template-columns:30px minmax(60px,1fr) minmax(0,1.9fr);gap:8px;font-size:10px;color:var(--muted);margin-bottom:2px}
+.sp-ax div{display:flex;justify-content:space-between;padding:0 2px}
+.sp-r{display:grid;grid-template-columns:30px minmax(60px,1fr) minmax(0,1.9fr);gap:8px;align-items:center;min-height:24px}
+.sp-g{font-size:11px;color:var(--muted);white-space:nowrap}
+.sp-g span{font-size:10px}
+.sp-t{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,#E4E9E9 0,#E4E9E9 100%)}
+.sp-t::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(12.5% - 1px),rgba(0,0,0,.07) calc(12.5% - 1px),rgba(0,0,0,.07) 12.5%)}
+.sp-t::after{content:'';position:absolute;left:50%;top:-4px;bottom:-4px;width:1.5px;margin-left:-.75px;background:#444}
+.sp-b{position:absolute;top:0;bottom:0;border-radius:5px}
+.sp-l{font-size:11.5px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-l b{font-weight:600}
+.sp-r.focus{background:rgba(0,95,157,.06);border-radius:6px;margin:0 -6px;padding:0 6px}
+.sp-r.focus .sp-g{color:var(--text);font-weight:600}
+.sp-mute{color:#9A978F}
+.sp-dl{font-size:10.5px;font-weight:500;color:var(--muted);margin-left:6px;white-space:nowrap}.sp-dl.up{color:#C0492B}.sp-dl.dn{color:#0E8A57}
+.sp-none{font-size:11px;color:#9A978F;padding:4px 0}
+.sp.mini{background:transparent;padding:0}
+.sp.mini .sp-h{font-size:10.5px;font-weight:500;color:var(--muted);margin-bottom:1px}
+.sp.mini .sp-r{grid-template-columns:24px 1fr 52px;gap:6px;min-height:15px}
+.sp.mini .sp-g{font-size:10px}
+.sp.mini .sp-t{height:7px}
+.sp.mini .sp-t::after{top:-3px;bottom:-3px}
+.sp.mini .sp-l{font-size:10.5px}
+.sp.mini.empty .sp-none{padding:10px 0}
+.gl-head,.gl-row{display:grid;grid-template-columns:70px 1fr 1fr 1fr 130px;gap:14px;align-items:start}
+.gl-head{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:0 4px 6px;border-bottom:1px solid var(--border)}
+.gl-row{padding:10px 4px;border-bottom:1px solid var(--border);cursor:pointer}
+.gl-row:hover{background:#FAFBFB}
+.gl-row .gs-d{font-size:13px;font-weight:500;padding-top:12px}
+.gl-row .gs-x{padding-top:12px;text-align:right;white-space:nowrap}
+.gl-row.open .gmore{transform:rotate(180deg)}
+.sp-key{font-size:11px;color:var(--muted);margin:4px 0 0;line-height:1.6}
+@media(max-width:760px){
+  .sp-grid{grid-template-columns:1fr}
+  .gl-head{display:none}
+  .gl-row{grid-template-columns:1fr auto;grid-template-areas:"d x" "s s" "r r" "l l";row-gap:8px}
+  .gl-row .gs-d{grid-area:d;padding-top:0}.gl-row .gs-x{grid-area:x;padding-top:0}
+  .gl-row>.pfc:nth-of-type(2){grid-area:s}.gl-row>.pfc:nth-of-type(3){grid-area:r}.gl-row>.pfc:nth-of-type(4){grid-area:l}
+  .gl-row .pfc::before{content:attr(data-l);display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+}
+.pf{display:inline-block;font-size:11px;font-weight:500;padding:2px 7px;border-radius:7px;margin:0 4px 4px 0;white-space:nowrap;line-height:1.35}
+.pf b{font-weight:700;font-variant-numeric:tabular-nums}
+.pf.grey{background:#DADADA;color:#333}.pf.yellow{background:#F7D44A;color:#3B2E00}.pf.orange{background:#F57F17;color:#fff}.pf.red{background:#D93025;color:#fff}
+.pf.focus{box-shadow:0 0 0 1.5px #1C1A16 inset}
+.gl-row .pfc{padding-top:2px;line-height:1}
+.gt-grades{display:flex;gap:6px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);margin-top:6px;align-items:center}
+.gt-grades i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;vertical-align:-1px}
+.gsec{font-size:12px;font-weight:600;margin:22px 0 6px;padding-top:14px;border-top:1px solid var(--border)}
+.gsec span{font-weight:400;color:var(--muted);font-size:11px;margin-left:6px}
+.gs-head,.gs-row{display:grid;grid-template-columns:72px 1.2fr 1fr 1fr 2fr 64px;gap:8px;align-items:center}
+.gs-head{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:0 4px 6px;border-bottom:1px solid var(--border)}
+.gs-row{padding:9px 4px;border-bottom:1px solid var(--border);font-size:13px;cursor:pointer}
+.gs-row:hover{background:#FAFBFB}
+.gs-d{font-weight:500}
+.gauto{display:block;font-size:9.5px;font-weight:600;color:#0A6E96;text-transform:uppercase;letter-spacing:.04em}
+.gp{font-size:16px;font-weight:600;margin-right:5px;font-variant-numeric:tabular-nums}
+.gh{font-size:11px;color:var(--muted);margin-left:2px;white-space:nowrap}
+.gna{color:#B0ADA6;font-size:12px}
+.gs-f{line-height:1.3}
+.gs-x{text-align:right;white-space:nowrap}
+.gmore{display:inline-block;margin-left:6px;color:var(--muted);font-size:11px;transition:transform .15s}
+.gs-row.open .gmore{transform:rotate(180deg)}
+.gs-note{display:none;font-size:12px;color:#4A4842;line-height:1.6;padding:8px 10px 12px 84px;border-bottom:1px solid var(--border);background:#FAFBFB}
+.gs-note.open{display:block}
+.gfold{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+.gfold summary{font-size:12px;font-weight:600;cursor:pointer;color:var(--text)}
+.gfold summary span{font-weight:400;color:var(--muted);font-size:11px;margin-left:6px}
+.gs-rh-h,.gs-rh-r{display:grid;grid-template-columns:72px 1fr 60px 70px 1fr 1fr 56px;gap:8px;align-items:center;font-size:12.5px}
+.gs-rh-h{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:10px 0 6px;border-bottom:1px solid var(--border)}
+.gs-rh-r{padding:8px 0 2px}
+.gs-rh-r small{color:var(--muted)}
+.gs-rh-n{font-size:11.5px;color:var(--muted);padding:0 0 8px 80px;border-bottom:1px solid var(--border);line-height:1.5}
+.gfold-ch{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+@media(max-width:640px){
+  .gh-grid{grid-template-columns:1fr 1fr}
+  .gh-grid .gh-tile:first-child{grid-column:1/-1}
+  .gs-head{display:none}
+  .gs-row{grid-template-columns:1fr 1fr 1fr;grid-template-areas:"d d x" "s r l" "f f f";row-gap:6px}
+  .gs-d{grid-area:d}.gs-x{grid-area:x}.gs-f{grid-area:f}
+  .gs-row .gs-c:nth-of-type(2){grid-area:s}.gs-row .gs-c:nth-of-type(3){grid-area:r}.gs-row .gs-c:nth-of-type(4){grid-area:l}
+  .gs-c::before{content:attr(data-l);display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .gs-note{padding-left:10px}
+  .gs-rh-h{display:none}
+  .gs-rh-r{grid-template-columns:1fr 1fr 1fr;font-size:12px}
+  .gs-rh-n{padding-left:0}
+  .gfold-ch{grid-template-columns:1fr}
+}
+.gh-im{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
+.gtr{display:inline-block;font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:8px;vertical-align:1px}
+.gtr.t{background:#E1EEF4;color:#0A527F}.gtr.c{background:#EAF6F1;color:#0E8A57}.gtr.u{background:#EEF0F0;color:#9A978F}
+.gh-cmp{font-size:11.5px;color:var(--muted);margin:6px 0 0;line-height:1.6}
+.gh-cmp strong{color:var(--text)}
+.gs-head,.gs-row{grid-template-columns:72px 1.3fr 1fr 1fr 1.7fr 118px}
+@media(max-width:640px){.gs-row{grid-template-columns:1fr 1fr 1fr}}
+</style>
 </head>
 <body>
 <nav class="mnav">
@@ -131,8 +271,8 @@ h1{font-size:26px;font-weight:500;letter-spacing:-0.4px;margin-bottom:4px}
 
 <p class="section-label">Objective gait analysis</p>
 <div class="card" id="gaitCard" style="border-left:3px solid #005F9D;margin-bottom:24px">
-  <div class="card-title">Gait analysis — Sleip &amp; RealHorse</div>
-  <div class="card-sub">Objective motion data, summarized worst-limb by phase (push-off / landing), same as Maestro's card. Lower is better. Treated = ice and/or Voltaren before the capture.</div>
+  <div class="card-title">Gait analysis</div>
+  <div class="card-sub">Sleip readings from the Gait Analysis Data Drive folder. New PDFs are read every Monday and wait below for approval. Treated = ice and/or Voltaren before the capture.</div>
   <div id="gaitContent" style="font-size:13px;color:var(--muted)">Loading…</div>
 </div>
 
@@ -351,110 +491,178 @@ function iceVolt(data,labels){
     (off.length?`<div class="note">Ice or Voltaren logged on ${off.join(', ')}, not just the RF. A second limb getting treated is information — note why in the log.</div>`:'');
 }
 
-// ── GAIT ──────────────────────────────────────────────────────────────
+// ── GAIT · v2 2026-12-02 ──────────────────────────────────────────────
+// Same layout as Maestro's card, built around Winter's signal: RIGHT FORE (head).
+// (1) RF tiles — straight / right circle / left circle, (2) one chart with
+// push-off / landing / pelvis toggle, (3) compact session list, (4) RealHorse folded.
+// Sleip head values are signed: + = right-sided, − = left-sided. Pelvis likewise.
 function gDate(iso){const p=iso.split('-');return (+p[1])+'/'+(+p[2])+'/'+String(p[0]).slice(2);}
-// Sleip magnitude -> band word, same vocabulary as Maestro's card.
-function sleipBand(v){return v>=1.5?'Mod–Severe':v>=1.2?'Moderate':v>=0.95?'Mild–Mod':v>=0.5?'Mild':'Normal';}
-// Worst-limb summary, Maestro-style: each lunge session reduced to limb · phase.
-// Head asymmetry on both circles reads R-sided = right fore. Worst of the two circles per phase.
-// Since Oct 2026 most sessions also have a STRAIGHT pass (Sleip's ⇅ icon). When it
-// exists it is the headline — Sleip's own named limb flags, same as Maestro's card —
-// and the circles stay as the like-for-like right-circle trend.
-const SEV_RANK={'Very mild':1,'Mild':2,'Mild–Mod':3,'Moderate':4,'Mod–Severe':5,'Severe':6};
-function sleipSummary(r){
-  if(r.straight){
-    const st=r.straight, vals={'R fore|push-off':st.po,'R fore|impact':st.im,'R hind|push-off':Math.abs(st.ppo),'R hind|impact':Math.abs(st.pim)};
-    const flags=(st.flags||[]).map(f=>Object.assign({},f,vals[f.limb+'|'+f.phase]!=null?{val:Number(vals[f.limb+'|'+f.phase]).toFixed(1)}:{}));
-    const worst=flags.reduce((w,f)=>(SEV_RANK[f.sev]||0)>(SEV_RANK[w]||0)?f.sev:w,'Normal');
-    return {po:st.po,im:st.im,pelvis:Math.max(Math.abs(st.ppo),Math.abs(st.pim)),hz:st.hz,band:worst,flags,mode:'straight',qc:st.qc,rc:r.rr};
-  }
-  const po=Math.max(r.rr.po,r.rl.po), im=Math.max(r.rr.im,r.rl.im);
-  const hpo=Math.max(Math.abs(r.rr.ppo),Math.abs(r.rl.ppo)), him=Math.max(Math.abs(r.rr.pim),Math.abs(r.rl.pim));
-  const flags=[];
-  if(sleipBand(po)!=='Normal')flags.push({sev:sleipBand(po),limb:'R fore',phase:'push-off',val:po.toFixed(1)});
-  if(sleipBand(im)!=='Normal')flags.push({sev:sleipBand(im),limb:'R fore',phase:'impact',val:im.toFixed(1)});
-  if(sleipBand(hpo)!=='Normal')flags.push({sev:sleipBand(hpo),limb:'Hind',phase:'push-off',val:hpo.toFixed(1)});
-  if(sleipBand(him)!=='Normal')flags.push({sev:sleipBand(him),limb:'Hind',phase:'impact',val:him.toFixed(1)});
-  return {po,im,pelvis:Math.max(hpo,him),hz:r.rr.hz,band:sleipBand(Math.max(po,im)),flags,mode:'circles',rc:r.rr};
-}
+const SEV_RANK={'very mild':1,'mild':2,'mild–mod':3,'mild-mod':3,'moderate':4,'mod–severe':5,'moderate–severe':5,'severe':6};
 function bandColor(b){b=(b||'').toLowerCase();
-  if(b.indexOf('marked')>-1||b.indexOf('severe')>-1) return '#C0492B';
+  if(b.indexOf('severe')>-1) return '#C0492B';
   if(b.indexOf('mild')>-1) return '#B77A15';
-  if(b.indexOf('mod')>-1) return '#D9633F';
+  if(b.indexOf('mod')>-1) return '#C0492B';
   if(b.indexOf('normal')>-1) return '#00A56A';
   return 'var(--text)';}
-function flagText(flags){
-  const by={},order=[];
-  (flags||[]).forEach(f=>{if(!by[f.limb]){by[f.limb]=[];order.push(f.limb);}by[f.limb].push((f.phase==='impact'?'landing':f.phase)+' '+(f.val!=null?f.val+' ':'')+f.sev.toLowerCase());});
-  return order.map(l=>l+' — '+by[l].join(' · ')).join('  |  ');
-}
-// A capture day is "treated" if the GAIT entry says so OR ice/Voltaren is logged that day.
+const G_SEV={'very mild':'vm','mild':'mi','mild–mod':'mm','mild-mod':'mm','moderate':'mo','mod–severe':'se','moderate–severe':'se','severe':'se'};
+const G_SEVSHORT={'very mild':'v.mild','mild':'mild','mild–mod':'mild–mod','moderate':'mod','mod–severe':'mod–sev','moderate–severe':'mod–sev','severe':'severe'};
+const G_LIMB={'R fore':'RF','L fore':'LF','R hind':'RH','L hind':'LH'};
+function gSevCls(s){return G_SEV[(s||'').toLowerCase()]||'na';}
+function gChip(f){const ph=f.phase==='impact'?'landing':'push-off';
+  return `<span class="gchip ${gSevCls(f.sev)}" title="${f.limb} ${f.sev} ${ph} asymmetry">${G_LIMB[f.limb]||f.limb} ${ph} · ${G_SEVSHORT[(f.sev||'').toLowerCase()]||f.sev}</span>`;}
+function gEsc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function f1(v){return v==null||v===''?'—':Number(v).toFixed(1);}
+// signed → "0.7" (right) / "0.3 L" (left)
+function sd(v){return v==null?'—':v<0?Math.abs(v).toFixed(1)+' L':Number(v).toFixed(1);}
+function sdRL(v){return v==null?'—':v===0?'0.0':Math.abs(v).toFixed(1)+(v<0?' L':' R');}
+// RF grade on the straight pass = worst Sleip flag on the right fore
+function rfGrade(st){const fl=(st&&st.flags||[]).filter(f=>f.limb==='R fore');
+  return fl.reduce((w,f)=>(SEV_RANK[(f.sev||'').toLowerCase()]||0)>(SEV_RANK[(w||'').toLowerCase()]||0)?f.sev:w,null);}
+// A capture day is "treated" if ice/Voltaren is logged that day OR the entry says so.
 function treatedOn(g){
-  const day=VALID.find(o=>o.date===g.d);
+  const day=(typeof VALID!=='undefined'?VALID:[]).find(o=>o.date===g.d);
   const logged=day&&(day.ice||day.volt);
   if(logged)return {v:true,src:'logged'+(day.ice?' · ice':'')+(day.volt?' · Voltaren':'')};
   if(g.treated===true)return {v:true,src:'noted'};
   if(g.treated===false)return {v:false,src:'noted'};
   return {v:null,src:''};
 }
-function trTag(t){return t.v===true?'<span class="gtag" style="background:#E1EEF4;color:#0A527F">treated</span>':t.v===false?'<span class="gtag" style="background:#EAF6F1;color:#0E8A57">clean</span>':'<span class="gtag" style="background:#EEF0F0;color:#706E67">unknown</span>';}
+function trTag(t){return t.v===true?'<span class="gtr t">treated</span>':t.v===false?'<span class="gtr c">clean</span>':(arguments[1]?'<span class="gtr u">not logged</span>':'');}
+// Sleip's own bar colours, read off each page: green none · grey very mild · yellow mild · orange moderate · red severe
+const GW={green:'none',grey:'very mild',yellow:'mild',orange:'moderate',red:'severe'};
+const GRK={green:0,grey:1,yellow:2,orange:3,red:4};
+const GHEX={green:'#2BB673',grey:'#A3A3A3',yellow:'#F0C000',orange:'#F57F17',red:'#D93025'};
+function gWorse(a,b){if(!a)return b;if(!b)return a;return (GRK[a]||0)>=(GRK[b]||0)?a:b;}
+function gPill(txt,c,big){return c?`<span class="gv ${c}${big?' big':''}" title="Sleip bar: ${GW[c]}">${txt}</span>`:`<span class="gv${big?' big':''}">${txt}</span>`;}
+function gWord(c){return c?`<span class="gw ${c}">${GW[c]}</span>`:'';}
+// ── Sleip-style bar panel ─────────────────────────────────────────────
+// Four bars per pass, exactly as Sleip prints them: head push-off ↑, head landing ↓,
+// pelvis push-off ↑, pelvis landing ↓. Bar points to the side; label names the limb.
+// v = signed values (+R / −L), g = Sleip bar colours.
+const SP_ROWS=[['hpo','H','↑','push-off'],['him','H','↓','landing'],['ppo','P','↑','push-off'],['pim','P','↓','landing']];
+function spLimb(k,v){const L=v<0;return k[0]==='h'?(L?'LF':'RF'):(L?'LH':'RH');}
+function sleipPanel(pass,opt){
+  opt=opt||{};
+  if(!pass) return `<div class="sp${opt.big?'':' mini'} empty"><div class="sp-h"><span>${opt.title||''}</span></div><div class="sp-none">${opt.emptyText||'not recorded'}</div></div>`;
+  const v=pass.v||{}, g=pass.g||{};
+  const rows=SP_ROWS.filter(([k])=>v[k]!=null).map(([k,part,arr,ph])=>{
+    const x=v[k], a=Math.abs(x), c=g[k]||null, col=c?GHEX[c]:'#8A9499';
+    const w=Math.min(a,2)/2*50, left=x<0;
+    const limb=spLimb(k,x), none=c==='green'||a<0.05;
+    const focus=opt.focus===k;
+    let lab;
+    if(opt.big){
+      lab=none?`<span class="sp-mute">${a.toFixed(1)} · none</span>`
+        :`<b>${limb} ${ph}</b> ${a.toFixed(1)}${c?` <span class="gw ${c}">${({grey:'v.mild',yellow:'mild',orange:'mod',red:'sev'})[c]||''}</span>`:''}`;
+    } else {
+      lab=none?`<span class="sp-mute">${a.toFixed(1)}</span>`:`<b>${limb}</b> ${a.toFixed(1)}`;
+    }
+    return `<div class="sp-r${focus?' focus':''}"><div class="sp-g">${part} ${arr}</div>`+
+      `<div class="sp-t"><div class="sp-b" style="${left?'right':'left'}:50%;width:${Math.max(w,1.2)}%;background:${col}"></div></div>`+
+      `<div class="sp-l">${lab}</div></div>`;
+  }).join('');
+  return `<div class="sp${opt.big?'':' mini'}${pass.failed?' failed':''}">`+
+    `<div class="sp-h"><span>${opt.title||''}${pass.t?` <i>${pass.t}</i>`:''}${opt.delta?' '+opt.delta:''}</span>${pass.qc?`<span class="gqc" title="${gEsc(pass.qc)}">⚠${opt.big?' '+gEsc(pass.qc):''}</span>`:''}</div>`+
+    (opt.big?`<div class="sp-ax"><span></span><div><span>L</span><span>R</span></div><span></span></div>`:'')+
+    rows+(pass.failed?`<div class="sp-none">failed Sleip QC — not trended</div>`:'')+`</div>`;
+}
+// Sleip-style flags for ANY pass (straight or circle), built from its bar colours:
+// one note per limb + phase, coloured like the bar, worst first. Green bars are not flags.
+function passFlags(pass,focusLimb){
+  if(!pass) return '<span class="gna">not recorded</span>';
+  if(pass.failed) return '<span class="gna">failed Sleip QC</span>';
+  const v=pass.v||{}, g=pass.g||{};
+  const fl=SP_ROWS.filter(([k])=>v[k]!=null&&g[k]&&g[k]!=='green').map(([k,,arr,ph])=>({limb:spLimb(k,v[k]),ph,arr,c:g[k],a:Math.abs(v[k])}))
+    .sort((x,y)=>(GRK[y.c]-GRK[x.c])||(y.a-x.a));
+  if(!fl.length) return Object.keys(g).length?'<span class="gna">nothing flagged</span>':'<span class="gna">grades not read</span>';
+  return fl.map(f=>`<span class="pf ${f.c}${f.limb===focusLimb?' focus':''}" title="${f.limb} ${GW[f.c]} ${f.ph} asymmetry · ${f.a.toFixed(1)}">${f.limb} ${f.ph} <b>${f.a.toFixed(1)}</b></span>`).join('')+
+    (pass.qc?`<span class="gqc" title="${gEsc(pass.qc)}">⚠</span>`:'');
+}
+function wPass(r,k){const x=k==='S'?r.straight:k==='R'?r.rr:r.rl;if(!x)return null;return {v:{hpo:x.po,him:x.im,ppo:x.ppo,pim:x.pim},g:x.g||{},qc:x.qc,t:x.t||(x.g&&x.g.t)};}
+var GAIT_VIEW='po';
 function buildGait(){
   const el=document.getElementById('gaitContent');
-  const rows=GAIT.slice().sort((a,b)=>(a.d+(a.t||'')).localeCompare(b.d+(b.t||'')));
+  if(!el) return;
+  const rows=GAIT.slice().filter(r=>r&&r.d).sort((a,b)=>(a.d+(a.t||'')).localeCompare(b.d+(b.t||'')));
+  if(!rows.length){el.innerHTML='<div class="gempty">No analyses logged yet.</div>';return;}
   const sl=rows.filter(r=>r.tool==='sleip'), rh=rows.filter(r=>r.tool==='realhorse');
+  const pdfA=u=>u?`<a href="${u}" target="_blank" rel="noopener" class="gpdf">PDF ↗</a>`:'';
   let html='';
-  const last=sl[sl.length-1];
-  if(last){
-    const S=sleipSummary(last), t=treatedOn(last);
-    const clean=sl.filter(r=>treatedOn(r).v===false), treated=sl.filter(r=>treatedOn(r).v===true);
-    const avg=(a,f)=>a.length?(a.reduce((x,r)=>x+f(r.rr),0)/a.length).toFixed(2):'—';
-    const md=S.mode==='straight'?'straight pass':'worst circle';
-    html+=`<div style="margin:8px 0 6px"><span class="gtag sl">Sleip</span> <span style="font-size:11px;color:var(--muted)">latest · ${gDate(last.d)} · ${S.mode==='straight'?'straight + lunge':'lunge only'}</span> ${trTag(t)} · <a href="${last.pdf}" target="_blank" rel="noopener" style="font-size:11px;color:#0A6E96;text-decoration:none">PDF ↗</a></div>
-    <div class="sg" style="margin-bottom:6px">
-      <div class="sc"><div class="sv" style="color:${bandColor(S.band)}">${S.band}</div><div class="sl">Asymmetry</div></div>
-      <div class="sc"><div class="sv">${S.po.toFixed(1)} <span style="font-size:12px;color:var(--muted)">RF</span></div><div class="sl">Push-off · ${md}</div></div>
-      <div class="sc"><div class="sv">${S.im.toFixed(1)} <span style="font-size:12px;color:var(--muted)">RF</span></div><div class="sl">Landing · ${md}</div></div>
-      <div class="sc"><div class="sv">${S.rc.po.toFixed(1)} / ${S.rc.im.toFixed(1)}</div><div class="sl">Right circle PO / landing</div></div>
-      <div class="sc"><div class="sv">${S.pelvis.toFixed(1)}</div><div class="sl">Pelvis (hinds)</div></div>
-      <div class="sc"><div class="sv">${S.hz}</div><div class="sl">Stride freq</div></div>
-    </div>
-    <div style="font-size:12px;color:var(--muted);margin:0 0 6px"><span style="color:${bandColor(S.band)};font-weight:500">${S.band}</span> — ${flagText(S.flags)||'no flags'}${S.qc?' <span style="color:#B77A15">· '+S.qc+'</span>':''}</div>
-    <div style="font-size:12px;color:var(--muted);margin:0 0 14px">Right circle, clean vs treated (n=${clean.length} / ${treated.length}) — push-off <strong style="color:var(--text)">${avg(clean,x=>x.po)}</strong> vs <strong style="color:var(--text)">${avg(treated,x=>x.po)}</strong> · landing <strong style="color:var(--text)">${avg(clean,x=>x.im)}</strong> vs <strong style="color:var(--text)">${avg(treated,x=>x.im)}</strong>. Slower trot (lower stride freq) reads worse.</div>
-    <div class="card-sub" style="margin-top:8px">RF head asymmetry — straight pass (solid red points) and right circle (lines), lower is better. Hollow points = treated capture.</div><div class="cw h260"><canvas id="cGaitSleip"></canvas></div>`;
-  }
-  const lr=rh[rh.length-1];
-  if(lr){
-    html+=`<div style="margin:18px 0 6px"><span class="gtag rh">RealHorse</span> <span style="font-size:11px;color:var(--muted)">latest · ${gDate(lr.d)} ${lr.t||''} · ${lr.ctx}</span> · <a href="${lr.pdf}" target="_blank" rel="noopener" style="font-size:11px;color:#0A6E96;text-decoration:none">PDF ↗</a></div>
-    <div class="sg" style="margin-bottom:6px">
-      <div class="sc"><div class="sv" style="color:${bandColor(lr.band)}">${lr.band}</div><div class="sl">Asymmetry</div></div>
-      <div class="sc"><div class="sv">${lr.poVal} <span style="font-size:12px;color:var(--muted)">RF</span></div><div class="sl">Worst push-off (mm)</div></div>
-      <div class="sc"><div class="sv">${lr.imVal} <span style="font-size:12px;color:var(--muted)">RF</span></div><div class="sl">Worst landing (mm)</div></div>
-      <div class="sc"><div class="sv">${lr.backAng}°</div><div class="sl">Back angle</div></div>
-      <div class="sc"><div class="sv">${lr.strideLen}</div><div class="sl">Stride (cm)</div></div>
-    </div>
-    <div style="font-size:12px;color:var(--muted);margin:0 0 10px"><span style="color:${bandColor(lr.band)};font-weight:500">${lr.band}</span> — ${flagText(lr.flags)}</div>`;
-  }
-  let tbl='<table class="cmp-table" style="margin-top:14px"><thead><tr><th>Date</th><th>Tool</th><th style="text-align:left">Asymmetry (limb · phase)</th><th>Push-off</th><th>Landing</th><th>Freq</th><th>Status</th><th>Source</th></tr></thead><tbody>';
-  rows.slice().reverse().forEach(r=>{
-    let band,flags,po,im,freq='—',st='—';
-    if(r.tool==='sleip'){const S=sleipSummary(r);band=S.band+' <span style="font-size:10px;color:var(--muted);font-weight:400">('+(S.mode==='straight'?'straight':'circles')+')</span>';flags=S.flags;po=S.po.toFixed(1)+' RF';im=S.im.toFixed(1)+' RF';freq=S.hz;st=trTag(treatedOn(r));}
-    else{band=r.band;flags=r.flags;po=r.poVal+' RF';im=r.imVal+' RF';}
-    const note=r.note?`<div style="font-size:11px;color:var(--muted);margin-top:2px">${r.note}</div>`:'';
-    tbl+=`<tr><td>${gDate(r.d)}${r.t?' <span style="font-size:10px;color:var(--muted)">'+r.t+'</span>':''}</td><td><span class="gtag ${r.tool==='sleip'?'sl':'rh'}">${r.tool==='sleip'?'Sleip':'RealHorse'}</span></td>
-      <td style="text-align:left"><span style="color:${bandColor(String(band).split(' <')[0])};font-weight:500">${band}</span>${flags&&flags.length?' · '+flagText(flags):''}${note}</td>
-      <td>${po}</td><td>${im}</td><td>${freq}</td><td>${st}</td><td><a href="${r.pdf}" target="_blank" rel="noopener" style="color:#0A6E96;text-decoration:none">PDF ↗</a></td></tr>`;
-  });
-  el.innerHTML=html+'<div style="overflow-x:auto">'+tbl+'</tbody></table></div><div style="font-size:11px;color:var(--muted);margin-top:8px">Sleip values are head asymmetry (RF readout) from the straight pass when there is one, otherwise the worse of the two lunge circles; RealHorse values are RF deficit in mm. Different scales — compare within a tool.</div>';
+
   if(sl.length){
-    const tr=sl.map(r=>treatedOn(r).v===true), SS=sl.map(sleipSummary);
-    const ds=(lab,col,f,dash)=>({label:lab,data:SS.map(f),borderColor:col,backgroundColor:tr.map(x=>x?'#FFFFFF':col),pointBorderColor:col,pointBorderWidth:2,pointRadius:5,tension:.25,borderDash:dash||[],fill:false});
-    CH.gs=new Chart(document.getElementById('cGaitSleip'),{type:'line',
-      data:{labels:sl.map(r=>gDate(r.d)),datasets:[
-        Object.assign(ds('RF push-off · straight','#C0492B',x=>x.mode==='straight'?x.po:null),{showLine:false,pointRadius:7,pointStyle:'rectRot'}),
-        ds('RF push-off · right circle','#D9633F',x=>x.rc.po),ds('RF landing · right circle','#0098CC',x=>x.rc.im,[5,4]),ds('Pelvis (hinds)','#9AA0A4',x=>x.pelvis,[2,3])]},
-      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:12,font:{size:11}}},
-        tooltip:{callbacks:{afterTitle:items=>{const r=sl[items[0].dataIndex];const t=treatedOn(r);return 'Stride freq '+r.rr.hz+(t.v===true?' · treated':t.v===false?' · clean':' · treatment unknown');}}}},
-        scales:{y:{beginAtZero:true,suggestedMax:1.8,title:{display:true,text:'asymmetry',color:'#706E67',font:{size:10}}}}}});
+    // ── 1. Latest session, Sleip's own bars ──
+    const last=sl[sl.length-1];
+    const dlt=k=>{const cur=wPass(last,k); if(!cur||cur.v.hpo==null) return '';
+      const prev=sl.slice(0,-1).reverse().find(r=>{const p=wPass(r,k);return p&&p.v.hpo!=null;}); if(!prev) return '';
+      const pv=wPass(prev,k).v.hpo, d=Math.round((cur.v.hpo-pv)*10)/10, neutral=cur.v.hpo<0||pv<0;
+      return d===0?`<span class="sp-dl">RF same as ${gDate(prev.d)}</span>`:`<span class="sp-dl ${neutral?'':d>0?'up':'dn'}">RF ${d>0?'▲':'▼'} ${Math.abs(d).toFixed(1)} vs ${gDate(prev.d)}</span>`;};
+    const P=(k,title,empty)=>sleipPanel(wPass(last,k),{big:1,title,focus:'hpo',delta:dlt(k),emptyText:empty});
+    html+=`<div class="gh-title">Latest · ${gDate(last.d)} ${trTag(treatedOn(last))} <span>Sleip’s bars as printed · bar points to the side, label names the limb · RF push-off highlighted · ${pdfA(last.pdf)}</span></div>`+
+      `<div class="sp-grid">${P('S','⇅ Straight','no straight pass')}${P('R','↱ Right circle')}${P('L','↰ Left circle')}</div>`+
+      `<div class="sp-key">Colours are Sleip’s: <span class="pf grey">very mild</span><span class="pf yellow">mild</span><span class="pf orange">moderate</span><span class="pf red">severe</span> · green = nothing flagged.</div>`;
+    const clean=sl.filter(r=>r.rr&&treatedOn(r).v===false), treated=sl.filter(r=>r.rr&&treatedOn(r).v===true);
+    const avg=(a,k)=>a.length?(a.reduce((x,r)=>x+r.rr[k],0)/a.length).toFixed(2):'—';
+    if(clean.length&&treated.length)
+      html+=`<div class="gh-cmp">Right circle, clean vs treated (${clean.length} / ${treated.length} sessions): push-off <strong>${avg(clean,'po')}</strong> vs <strong>${avg(treated,'po')}</strong> · landing <strong>${avg(clean,'im')}</strong> vs <strong>${avg(treated,'im')}</strong>. Days with nothing logged either way are left out.</div>`;
+
+    // ── 2. Chart ──
+    const tb=(k,l)=>`<button class="tbtn ${GAIT_VIEW===k?'on':''}" data-gv="${k}">${l}</button>`;
+    html+=`<div class="gt-bar"><div class="toggle-row" style="margin:0">${tb('po','RF push-off')}${tb('im','RF landing')}${tb('pel','Pelvis (hinds)')}</div>`+
+      `<div class="gt-key"><span><i class="k s"></i>Straight</span><span><i class="k r"></i>↱ Right circle</span><span><i class="k l"></i>↰ Left circle</span></div></div>`+
+      `<div class="cw h260"><canvas id="cGaitTrend"></canvas></div>`+
+      `<div class="gt-foot">Signed: above zero = right-sided, below = left-sided. ${GAIT_VIEW==='pel'?'Pelvis above zero = right hind.':'Above zero = right fore.'} ▲ = treated capture (ice/Voltaren). Hollow = Sleip put a warning on the pass.</div>`+`<div class="gt-grades">Dot colour = Sleip’s bar colour for that value: ${['green','grey','yellow','orange','red'].map(c=>`<span><i style="background:${GHEX[c]}"></i>${GW[c]}</span>`).join('')}</div>`;
+
+    // ── 3. Session list: Sleip-style flags for every pass ──
+    const sessRow=r=>{
+      const id='gn_'+r.d.replace(/-/g,'')+(r.t||'').replace(':','');
+      const extra=[['Straight',r.straight],['Right circle',r.rr],['Left circle',r.rl]].filter(([,x])=>x).map(([l,x])=>`${l}: ${x.hz||'—'} strides/s · ${x.n||'—'} strides${x.qc?' · '+x.qc:''}`);
+      return `<div class="gl-row" data-n="${id}">`+
+        `<div class="gs-d">${gDate(r.d)}${r.src==='auto'?'<span class="gauto">auto</span>':''}</div>`+
+        `<div class="pfc" data-l="⇅ Straight">${r.straight?passFlags(wPass(r,'S'),'RF'):'<span class="gna">no straight pass</span>'}</div>`+
+        `<div class="pfc" data-l="↱ Right circle">${passFlags(wPass(r,'R'),'RF')}</div>`+
+        `<div class="pfc" data-l="↰ Left circle">${passFlags(wPass(r,'L'),'RF')}</div>`+
+        `<div class="gs-x">${trTag(treatedOn(r),1)} ${pdfA(r.pdf)}<span class="gmore">▾</span></div>`+
+        `</div><div class="gs-note" id="${id}"><div class="sp-grid" style="margin-bottom:8px">${sleipPanel(wPass(r,'S'),{big:1,title:'⇅ Straight',focus:'hpo',emptyText:'no straight pass'})}${sleipPanel(wPass(r,'R'),{big:1,title:'↱ Right circle',focus:'hpo'})}${sleipPanel(wPass(r,'L'),{big:1,title:'↰ Left circle',focus:'hpo'})}</div>${gEsc(r.note||'')}${extra.length?'<br>'+extra.map(gEsc).join('<br>'):''}</div>`;
+    };
+    html+=`<div class="gsec">Sleip sessions <span>one note per flagged limb, coloured like Sleip’s bar · outlined = RF · tap a row for the bars and notes</span></div>`+
+      `<div class="gs"><div class="gl-head"><div>Date</div><div>⇅ Straight</div><div>↱ Right circle</div><div>↰ Left circle</div><div></div></div>`+
+      sl.slice().reverse().map(sessRow).join('')+`</div>`;
+  }
+
+  // ── 4. RealHorse folded ──
+  if(rh.length){
+    const lr=rh[rh.length-1];
+    html+=`<details class="gfold"><summary>RealHorse · ${rh.length} runs ${gDate(rh[0].d)} – ${gDate(lr.d)} <span>RF deficit in mm — different scale, not comparable to Sleip</span></summary>`+
+      `<div class="gs-rh"><div class="gs-rh-h"><div>Date</div><div>Grade</div><div>Back°</div><div>Stride cm</div><div>RF push-off</div><div>RF landing</div><div></div></div>`+
+      rh.slice().reverse().map(r=>`<div class="gs-rh-r"><div>${gDate(r.d)}${r.t?' <small>'+r.t+'</small>':''}</div><div>${r.band?`<span class="gchip ${gSevCls(r.band)}">${r.band}</span>`:'—'}</div><div>${r.backAng??'—'}</div><div>${r.strideLen??'—'}</div><div>${r.poVal??'—'} <small>mm</small></div><div>${r.imVal??'—'} <small>mm</small></div><div>${pdfA(r.pdf)}</div></div>`+
+        `<div class="gs-rh-n">${(r.flags||[]).map(gChip).join(' ')} ${r.hind?'· hinds '+gEsc(r.hind):''}${r.note?' · '+gEsc(r.note):''}</div>`).join('')+`</div></details>`;
+  }
+
+  el.innerHTML=`<div class="gwrap">${html}</div>`;
+  el.querySelectorAll('button[data-gv]').forEach(b=>b.addEventListener('click',()=>{GAIT_VIEW=b.dataset.gv;if(CH.gaitTrend)CH.gaitTrend.destroy();buildGait();}));
+  el.querySelectorAll('.gl-row').forEach(rw=>rw.addEventListener('click',e=>{if(e.target.closest('a'))return;const n=document.getElementById(rw.dataset.n);if(n){n.classList.toggle('open');rw.classList.toggle('open');}}));
+
+  if(sl.length){
+    const key=GAIT_VIEW==='po'?'po':GAIT_VIEW==='im'?'im':(GAIT_VIEW==='pel'?'ppo':'po');
+    const get=x=>x?(x[key]!=null?x[key]:null):null;
+    const tr=sl.map(r=>treatedOn(r).v===true);
+    const gk=GAIT_VIEW==='po'?'hpo':GAIT_VIEW==='im'?'him':'ppo';
+    const gcol=(src,dflt)=>r=>{const x=src(r);return x&&x.g&&x.g[gk]?GHEX[x.g[gk]]:dflt;};
+    const mk=(lab,src,col,w,dash,big,colorFn)=>({label:lab,data:sl.map(r=>get(src(r))),borderColor:col,
+      backgroundColor:sl.map(r=>src(r)&&src(r).qc?'#fff':(colorFn?colorFn(r):col)),pointBorderColor:sl.map(r=>colorFn?colorFn(r):col),pointBorderWidth:2,
+      pointStyle:tr.map(t=>t?'triangle':'circle'),pointRadius:sl.map(r=>get(src(r))==null?0:(big?7:5.5)),pointHoverRadius:big?9:6,borderWidth:w,borderDash:dash||[],tension:0,spanGaps:true});
+    const ds=[mk('Straight',r=>r.straight,'#1C1A16',2.5,null,true,gcol(r=>r.straight,'#1C1A16')),mk('↱ Right circle',r=>r.rr,'#005F9D',2,null,false,gcol(r=>r.rr,'#005F9D')),mk('↰ Left circle',r=>r.rl,'#7FA9C9',1.5,[5,4],false,gcol(r=>r.rl,'#7FA9C9'))];
+    const srcs=[r=>r.straight,r=>r.rr,r=>r.rl];
+    CH.gaitTrend=new Chart(document.getElementById('cGaitTrend'),{type:'line',data:{labels:sl.map(r=>gDate(r.d)),datasets:ds},
+      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+        plugins:{legend:{display:false},tooltip:{callbacks:{
+          label:c=>{const x=srcs[c.datasetIndex](sl[c.dataIndex]);const g=x&&x.g&&x.g[gk];return `${c.dataset.label}: ${sdRL(c.raw)}${g?' · '+GW[g]:''}`;},
+          afterBody:items=>{const r=sl[items[0].dataIndex];const t=treatedOn(r);const out=[t.v===true?'Treated ('+t.src+')':t.v===false?'Clean':'Treatment not logged'];
+            if(r.straight&&rfGrade(r.straight)) out.push('Sleip RF grade: '+rfGrade(r.straight));
+            if(r.straight&&r.straight.qc) out.push('⚠ '+r.straight.qc);return out;}}}},
+        scales:{x:{grid:{display:false}},y:{suggestedMin:-0.5,suggestedMax:GAIT_VIEW==='pel'?1:1.8,
+          title:{display:true,text:GAIT_VIEW==='po'?'RF push-off':GAIT_VIEW==='im'?'RF landing':'pelvis push-off',font:{size:11}},
+          ticks:{callback:v=>Math.abs(v)<1e-9?'0':(+Math.abs(v).toFixed(1)+(v<0?' L':' R'))},grid:{color:c=>c.tick.value===0?'rgba(0,0,0,.35)':'rgba(0,0,0,.06)'}}}}});
   }
 }
 
